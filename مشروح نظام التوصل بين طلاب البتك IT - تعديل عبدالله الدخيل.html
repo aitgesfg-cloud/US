@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShineSphere - اهلا ويهلا في منصة رؤى الدخيل لتواصل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    :root {
+      --gold: #f3d111;
+      --cyan: #18eded;
+      --purple: #bd1bea;
+      --dark: #0a001a;
+      --card-bg: rgba(15, 52, 96, 0.85);
+      --input-bg: rgba(0, 0, 0, 0.85);
+      --glow-gold: 0 0 60px rgba(243, 209, 17, 0.5);
+      --glow-cyan: 0 0 60px rgba(24, 237, 237, 0.5);
+      --glow-purple: 0 0 60px rgba(189, 27, 234, 0.5);
+      --glow-gold-intense: 0 0 80px #eecf1f;
+      --glow-cyan-intense: 0 0 80px #00FFFF;
+      --glow-purple-intense: 0 0 80px #a81fce;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(to bottom, #000000, #0a001a);
+      color: #fff;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .designer-credit {
+      position: fixed;
+      top: 15px;
+      right: 30px;
+      font-size: 1rem;
+      color: var(--cyan);
+      z-index: 99999;
+      font-weight: bold;
+      text-shadow: var(--glow-cyan);
+      letter-spacing: 1px;
+    }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(var(--gold), var(--purple)); border-radius: 10px; }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 10% 90%, rgba(239, 214, 77, 0.3), transparent 50%), radial-gradient(circle at 90% 10%, rgba(0,255,255,0.3), transparent 50%);
+      animation: pulse 30s infinite;
+    }
+
+    @keyframes pulse { 0%,100% {opacity:0.6} 50% {opacity:1} }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 9998;
+      padding: 15px 5%;
+      background: rgba(10, 0, 26, 0.9);
+      backdrop-filter: blur(30px);
+      border-bottom: 4px solid var(--gold);
+      box-shadow: var(--glow-gold-intense);
+    }
+
+    .logo {
+      font-family: 'Orbitron';
+      font-size: 2.8rem;
+      font-weight: 900;
+      background: linear-gradient(45deg, var(--gold), var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: var(--glow-purple);
+    }
+
+    .nav-toggle {
+      display: none;
+      font-size: 2.2rem;
+      color: var(--gold);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 8px 16px;
+      transition: 0.3s;
+    }
+
+    .nav-toggle:hover {
+      text-shadow: var(--glow-gold);
+      transform: scale(1.1);
+    }
+
+    .nav a {
+      color: var(--cyan);
+      margin: 0 4px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 7px 14px;
+      border-radius: 25px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      background: rgba(255,215,0,0.2);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .courses-btn {
+      background: linear-gradient(135deg, var(--gold), var(--cyan));
+      color: #000 !important;
+      font-weight: 900 !important;
+      padding: 7px 22px !important;
+      border-radius: 25px !important;
+      box-shadow: 0 4px 20px rgba(24, 237, 237, 0.3);
+      animation: epicPulse 3s infinite;
+    }
+
+    .courses-btn:hover {
+      background: linear-gradient(135deg, var(--cyan), var(--gold)) !important;
+      color: #000 !important;
+      transform: translateY(-3px) scale(1.05) !important;
+      box-shadow: 0 6px 30px rgba(243, 209, 17, 0.5) !important;
+    }
+
+    @media (max-width: 1100px) {
+      .nav-toggle { display: block; }
+      header { padding: 12px 4%; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        background: rgba(10, 0, 26, 0.97);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 3px solid var(--gold);
+        box-shadow: var(--glow-gold);
+        z-index: 9999;
+        max-height: 70vh;
+        overflow-y: auto;
+      }
+      .nav-links.open {
+        display: flex;
+        animation: navSlide 0.3s ease;
+      }
+      @keyframes navSlide {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .nav a {
+        margin: 4px 0;
+        font-size: 1.2rem;
+        padding: 10px 20px;
+        text-align: center;
+        white-space: normal;
+      }
+      .courses-btn { text-align: center !important; }
+    }
+
+    .page { display: none; padding: 120px 20px 80px; min-height: 100vh }
+
+    .page.active { display: block; animation: entrance 1.5s }
+
+    @keyframes entrance { from {opacity:0; transform:scale(0.95)} to {opacity:1; transform:scale(1)} }
+
+    .box {
+      background: rgba(255,255,255,0.06);
+      padding: 40px;
+      border-radius: 40px;
+      border: 6px double var(--gold);
+      box-shadow: var(--glow-gold);
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Orbitron';
+      font-size: 4.5rem;
+      margin: 30px 0;
+      background: linear-gradient(45deg, var(--gold), var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: var(--glow-purple);
+    }
+
+    .epic-text {
+      font-size: 1.8rem;
+      line-height: 2.8rem;
+      margin: 30px auto;
+      max-width: 1000px;
+    }
+
+    .btn {
+      padding: 16px 44px;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, var(--gold), var(--cyan));
+      color: #000;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 25px rgba(0,255,255,0.3);
+      transition: all 0.3s ease;
+      margin: 12px 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 8px 40px rgba(189,27,234,0.5), 0 0 60px rgba(255,215,0,0.2);
+      background: linear-gradient(135deg, var(--gold), var(--purple));
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+    }
+
+    .btn-back {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 2px solid var(--cyan);
+      box-shadow: none;
+      padding: 12px 36px;
+      font-size: 1.4rem;
+    }
+
+    .btn-back:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: var(--gold);
+      box-shadow: var(--glow-gold);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    .grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+      gap: 40px; 
+      margin: 60px 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 35px 25px;
+      border-radius: 30px;
+      border: 2px solid rgba(24, 237, 237, 0.3);
+      transition: all 0.4s ease;
+      text-align: center;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+    }
+
+    .card:hover { transform: translateY(-12px); border-color: var(--gold); box-shadow: var(--glow-gold); background: rgba(15, 52, 96, 0.95); }
+
+    .lesson-box {
+      background: #111;
+      padding: 40px;
+      border-radius: 30px;
+      border: 6px solid var(--cyan);
+      text-align: right;
+      margin: 40px 0;
+      font-size: 1.7rem;
+      line-height: 2.8rem;
+    }
+
+    pre {
+      background: #000;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: left;
+      direction: ltr;
+      overflow-x: auto;
+      border: 6px solid var(--gold);
+      margin: 40px 0;
+      font-size: 1.5rem;
+      box-shadow: var(--glow-gold);
+    }
+
+    .accordion {
+      background: #111;
+      padding: 25px;
+      border: 6px solid var(--cyan);
+      border-radius: 30px;
+      margin: 25px 0;
+      cursor: pointer;
+      font-size: 1.8rem;
+    }
+
+    .accordion:hover { border-color: var(--gold) }
+
+    .accordion.active { background: var(--dark); border-color: var(--gold) }
+
+    .panel { max-height: 0; overflow: hidden; transition: max-height 0.8s ease; padding: 0 25px }
+
+    .panel.show { max-height: 3000px; padding: 40px 25px }
+
+    .article-content {
+      text-align: right;
+      font-size: 1.8rem;
+      line-height: 2.8rem;
+      margin: 60px 0;
+      padding: 50px;
+      background: rgba(17,17,17,0.9);
+      border-radius: 40px;
+      border: 6px solid var(--cyan);
+      box-shadow: inset 0 0 80px rgba(0,255,255,0.3);
+    }
+
+    /* الشات */
+    #chat .box {
+      background: rgba(189, 27, 234, 0.15);
+      border: 10px double var(--gold);
+      box-shadow: var(--glow-purple), inset 0 0 80px rgba(24, 237, 237, 0.2);
+    }
+
+    #chat textarea {
+      width: 90%;
+      max-width: 800px;
+      padding: 25px;
+      font-size: 1.8rem;
+      border-radius: 40px;
+      background: rgba(0,0,0,0.8);
+      border: 6px solid var(--gold);
+      box-shadow: var(--glow-gold);
+      margin: 40px auto;
+      display: block;
+      color: #fff;
+    }
+
+    .chat-box {
+      background: rgba(0,0,0,0.7);
+      padding: 30px;
+      border-radius: 35px;
+      border: 6px solid var(--cyan);
+      max-height: 500px;
+      overflow-y: auto;
+      margin-top: 40px;
+      text-align: left;
+      font-size: 1.7rem;
+    }
+
+    .chat-box .user {
+      background: var(--cyan);
+      color: #000;
+      padding: 25px;
+      border-radius: 35px;
+      margin: 25px 0;
+      text-align: right;
+      max-width: 80%;
+      margin-left: auto;
+      box-shadow: var(--glow-cyan);
+    }
+
+    .chat-box .bot {
+      background: rgba(189, 27, 234, 0.3);
+      padding: 25px;
+      border-radius: 35px;
+      margin: 25px 0;
+      max-width: 80%;
+      box-shadow: var(--glow-purple);
+    }
+
+    /* تسجيل */
+    #register .btn[onclick="handleRegister()"] {
+      padding: 25px 80px;
+      font-size: 2.2rem;
+      animation: epicPulse 4s infinite;
+    }
+
+    @keyframes shineSweep { 0% {transform: translateX(-200%)} 100% {transform: translateX(200%)} }
+    @keyframes titlePulse { 0% {text-shadow: var(--glow-cyan)} 50% {text-shadow: var(--glow-gold)} 100% {text-shadow: var(--glow-purple)} }
+    @keyframes epicPulse { 0%,100% {box-shadow: var(--glow-cyan)} 50% {box-shadow: var(--glow-purple), 0 0 120px var(--gold)} }
+  </style>
+</head>
+
+<body>
+
+  <div class="designer-credit"> تصميم رؤى الدخيل</div>
+  <header>
+    <div style="display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:auto">
+      <div class="logo">ShineSphere</div>
+      <button class="nav-toggle" onclick="toggleNav()" aria-label="القائمة">☰</button>
+      <div class="nav"><div class="nav-links">
+  <a onclick="go('home'); closeNav()">الرئيسية</a>
+  <a onclick="go('courses'); closeNav()">الدورات</a>
+  <a onclick="go('blog'); closeNav()">المدونة</a>
+  <a onclick="go('achievements'); closeNav()">الإنجازات</a>
+  <a onclick="go('events'); closeNav()">الفعاليات</a>
+  <a onclick="go('faq'); closeNav()">الأسئلة</a>
+  <a onclick="go('rewards'); closeNav()">المكافآت</a>
+  <a onclick="go('profile'); closeNav()">البروفايل</a>
+  <a onclick="go('matching'); closeNav()">المطابقة</a>
+  <a class="courses-btn" onclick="go('courses'); closeNav()">🎓 كورسات</a>
+  <a onclick="go('chat'); closeNav()">الشات</a>
+  <a onclick="go('contact'); closeNav()">اتصل بنا</a>
+  <a onclick="go('comments'); closeNav()">التعليقات</a>
+</div>
+    </div>
+  </header>
+
+  <!-- الرئيسية -->
+   <div id="home" class="page active">
+  <div class="box">
+    <h1>ShineSphere</h1>
+    <img    
+  src="ChatGPT Image Jan 14, 2026, 07_26_15 PM.png"
+  alt="صورة ترحيبية"
+  style="
+    width: 40%;
+    max-width:600px;
+    border-radius:20px;
+    margin:20px auto;
+    display:block;
+    box-shadow:0 0 30px rgba(0,245,255,0.4);
+  "
+>
+
+
+    <p class="epic-text">
+      أهلاً بك في ShineSphere 💫  
+      هنا تبدأ الفكرة ويتحول الطموح إلى إنجاز.
+    </p>
+
+    <p class="epic-text">
+      ShineSphere ليست مجرد منصة تعليمية،  
+      بل مساحة حقيقية تجمع الطلاب  من كل مكان في مكان واحد للتعلّم، النقاش، تبادل الخبرات،
+      ومشاركة الأفكار بدون حواجز
+    </p>
+
+    <p class="epic-text">
+      سواء كنت في بداية الطريق أو تطور مهاراتك
+      ستجد مجتمعًا يدعمك، محتوى واضح، وتجربة تعليمية تفاعلية
+      تجعلك تتقدم خطوة بخطوة بثقة.
+    </p>
+
+    <p class="epic-text">
+      أنت الآن في المكان الصحيح.  
+      تعلّم، تواصل، واصنع مستقبلك بنفسك 👩🏼‍💻🧑🏼‍💻
+    </p>
+
+    <div class="btn-group">
+      <button class="btn" onclick="go('courses')">ابدأ الآن</button>
+      <button class="btn btn-secondary" onclick="go('blog')">ادخل المجتمع</button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- الدورات -->
+  <div id="courses" class="page">
+    <div class="box">
+      <h1>دورات سهلة وممتعة</h1>
+<h1>خطوة بخطوة نحو مهارات جديدة</h1>
+      <p class="epic-text">كل دورة فيها  شرح، كود بسيط، تمارين، مشاريع!</p>
+      <div class="grid">
+        <div class="card">
+          <h3>الذكاء الاصطناعي</h3>
+          <p class="epic-text">Python، ML، Deep Learning، بوتات عربية!</p>
+          <button class="btn" onclick="openRegister('الذكاء الاصطناعي')">سجل 🧠</button>
+        </div>
+        <div class="card">
+          <h3>JavaScript</h3>
+          <p class="epic-text">Async، React، مشاريع متاجر!</p>
+          <button class="btn" onclick="openRegister('JavaScript')">سجل ⚡</button>
+        </div>
+        <div class="card">
+          <h3>HTML & CSS</h3>
+          <p class="epic-text">تصاميم responsive، animations!</p>
+          <button class="btn" onclick="openRegister('HTML & CSS')">سجل 🎨</button>
+        </div>
+        <div class="card">
+          <h3>تطوير الموبايل</h3>
+          <p class="epic-text">Flutter، تطبيقات ملايين التحميلات!</p>
+          <button class="btn" onclick="openRegister('تطوير الموبايل')">سجل 📱</button>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-back" onclick="go('home')">رجوع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- التسجيل -->
+  <div id="register" class="page">
+    <div class="box" style="background: rgba(0,255,255,0.15); border: 10px double var(--gold); box-shadow: var(--glow-cyan), inset 0 0 80px rgba(255,215,0,0.2); position: relative; overflow: hidden;">
+      <div style="position: absolute; inset: 0; background: linear-gradient(45deg, transparent, rgba(200,0,255,0.1), transparent); animation: shineSweep 12s infinite linear;"></div>
+
+      <h1 style="animation: titlePulse 6s infinite;">سجل في الدورة الأسطورية</h1>
+
+      <p class="epic-text" style="text-shadow: var(--glow-cyan);">يا أسطورة! املأ البيانات وابدأ رحلتك الخرافية مع ShineSphere 🚀</p>
+      <p class="epic-text" style="color: var(--gold);">اكتب بياناتك، اختر الدورة، واضغط سجل... المستقبل ينتظرك!</p>
+
+      <div style="margin: 80px 0;">
+        <input id="reg_name" type="text" placeholder="اسمك الأسطوري ✨" required style="font-size: 1.8rem; padding: 25px; border-radius: 40px; background: rgba(0,0,0,0.8); border: 6px solid var(--gold); box-shadow: var(--glow-gold); width: 85%; max-width: 800px; margin: 25px auto; display: block; text-align: center; color: #fff;">
+        <input id="reg_email" type="email" placeholder="الإيميل اللي هيغير حياتك 📧" required style="font-size: 1.8rem; padding: 25px; border-radius: 40px; background: rgba(0,0,0,0.8); border: 6px solid var(--gold); box-shadow: var(--glow-gold); width: 85%; max-width: 800px; margin: 25px auto; display: block; text-align: center; color: #fff;">
+        <input id="reg_phone" type="tel" placeholder="رقم الجوال (اختياري) 📱" style="font-size: 1.8rem; padding: 25px; border-radius: 40px; background: rgba(0,0,0,0.8); border: 6px solid var(--gold); box-shadow: var(--glow-gold); width: 85%; max-width: 800px; margin: 25px auto; display: block; text-align: center; color: #fff;">
+
+        <select id="reg_course" required style="font-size: 1.8rem; padding: 25px; border-radius: 40px; background: rgba(0,0,0,0.8); border: 6px solid var(--gold); box-shadow: var(--glow-gold); width: 85%; max-width: 800px; margin: 40px auto; display: block; text-align: center; color: #fff;">
+          <option value="">اختر الدورة الأسطورية 🔥</option>
+          <option value="الذكاء الاصطناعي">🧠 الذكاء الاصطناعي</option>
+          <option value="JavaScript">⚡ JavaScript</option>
+          <option value="HTML & CSS">🎨 HTML & CSS</option>
+          <option value="تطوير الموبايل">📱 تطوير الموبايل</option>
+        </select>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn" onclick="handleRegister()">سجل وابدأ الآن 👩🏼‍💻🧑🏼‍💻</button>
+        <button class="btn btn-back" onclick="go('courses')">رجوع للدورات</button>
+      </div>
+
+      <div id="reg_msg" style="margin-top:60px; font-size:2.2rem; color:var(--gold); min-height:80px; text-shadow: var(--glow-gold);"></div>
+    </div>
+  </div>
+
+  <!-- دورة الذكاء الاصطناعي --><div id="ai_course" class="page">
+  <div class="box">
+    <h1>دورة الذكاء الاصطناعي 🤖</h1>
+    <p class="epic-text">
+      من الصفر للاحتراف، شرح مبسّط + كود + تمارين + مشاريع حقيقية 🔥
+    </p>
+
+    <!-- درس 1 -->
+    <div class="lesson-box">
+      <h2>المقدمة و Python</h2>
+      <p>
+        نبدأ بأساسيات Python لأنها أساس الذكاء الاصطناعي.
+      </p>
+      <pre>
+print("مرحبا بك في ShineSphere 🤍")
+name = "رؤى الدخيل"
+age = 25
+print(f"{name} عمرها {age} وهي أسطورة!")
+      </pre>
+      <p>📝 الشرح: print للطباعة، والمتغيرات لتخزين البيانات.</p>
+    </div>
+
+    <!-- درس 2 -->
+    <div class="lesson-box">
+      <h2>التحكم والتكرار</h2>
+      <p>الشروط والحلقات ضرورية لمعالجة البيانات.</p>
+      <pre>
+score = 90
+
+if score >= 50:
+    print("ناجح ✅")
+else:
+    print("راسب ❌")
+
+for i in range(5):
+    print(i)
+      </pre>
+      <p>📝 الشرح: if لاتخاذ قرار، و for لتكرار الأوامر.</p>
+    </div>
+
+    <!-- درس 3 -->
+    <div class="lesson-box">
+      <h2>Machine Learning</h2>
+      <p>
+        نتعلم كيف الآلة تتعلم من البيانات.
+      </p>
+      <pre>
+from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+X = [[1], [2], [3], [4]]
+y = [2, 4, 6, 8]
+
+model.fit(X, y)
+print(model.predict([[5]]))
+      </pre>
+      <p>📝 الشرح: النموذج يتعلّم العلاقة بين X و y.</p>
+    </div>
+
+    <!-- درس 4 -->
+    <div class="lesson-box">
+      <h2>Deep Learning</h2>
+      <p>
+        الشبكات العصبية للتعامل مع الصور والنصوص.
+      </p>
+      <pre>
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense
+
+model = Sequential([
+  Dense(128, activation='relu'),
+  Dense(64, activation='relu'),
+  Dense(1)
+])
+      </pre>
+      <p>📝 الشرح: Dense طبقات عصبية، relu للتفعيل.</p>
+    </div>
+
+    <!-- درس 5 -->
+    <div class="lesson-box">
+      <h2>مشاريع تطبيقية</h2>
+      <ul>
+        <li>تصنيف صور</li>
+        <li>تحليل مشاعر النصوص</li>
+        <li>بوت دردشة ذكي</li>
+        <li>توصية منتجات</li>
+      </ul>
+    </div>
+
+    <!-- جرب مهاراتك -->
+    <div class="lesson-box">
+      <h2>جرب مهاراتك ✍️</h2>
+      <p>اكتب كود Python أو AI من اللي تعلمته:</p>
+
+      <textarea
+        id="studentAI"
+        placeholder="اكتب كودك هنا..."
+        style="
+          width:100%;
+          min-height:220px;
+          background:#0b1321;
+          color:#fff;
+          border:2px dashed #ffcc00;
+          border-radius:15px;
+          padding:15px;
+          font-family:monospace;
+        "
+      ></textarea>
+
+      <button class="btn" onclick="checkAI()">جرّب كودك</button>
+      <p id="aiFeedback" style="margin-top:10px; color:#ffcc00;"></p>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-back" onclick="go('courses')">رجوع للدورات</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function checkAI() {
+  const code = document.getElementById("studentAI").value;
+  const feedback = document.getElementById("aiFeedback");
+
+  if (code.trim() === "") {
+    feedback.innerText = "❌ اكتب كود أولاً";
+  } else {
+    feedback.innerText = "✅ ممتاز! استمر بالتعلّم يا أسطورة 💪🤖";
+  }
+}
+</script>
+
+  <!-- دورة JavaScript -->
+   <div id="js_course" class="page">
+  <div class="box">
+    <h1>دورة JavaScript 📜</h1>
+    <p class="epic-text">
+      من الصفر للاحتراف، مليان مشاريع وكود عملي وتمارين!
+    </p>
+
+    <!-- درس 1 -->
+    <div class="lesson-box">
+      <h2>الأساسيات</h2>
+      <p>
+        في هذا الدرس نتعلم أساسيات JavaScript مثل المتغيرات والدوال.
+      </p>
+      <pre>
+let name = "ShineSphere";
+console.log("مرحبا " + name);
+      </pre>
+      <p>📝 الشرح: let لتعريف متغير، و console.log لطباعة النتيجة.</p>
+    </div>
+
+    <!-- درس 2 -->
+    <div class="lesson-box">
+      <h2>الشروط والحلقات</h2>
+      <p>نستخدم الشروط لاتخاذ قرارات والحلقات للتكرار.</p>
+      <pre>
+let score = 75;
+
+if (score >= 50) {
+  console.log("ناجح ✅");
+} else {
+  console.log("راسب ❌");
+}
+
+for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}
+      </pre>
+      <p>📝 الشرح: if شرطية، و for للتكرار.</p>
+    </div>
+
+    <!-- درس 3 -->
+    <div class="lesson-box">
+      <h2>DOM Manipulation</h2>
+      <p>
+        JavaScript تخلينا نتحكم بعناصر الصفحة.
+      </p>
+      <pre>
+document.querySelector('h1').style.color = 'gold';
+      </pre>
+      <p>📝 الشرح: querySelector للوصول للعنصر وتغيير شكله.</p>
+    </div>
+
+    <!-- درس 4 -->
+    <div class="lesson-box">
+      <h2>الدوال (Functions)</h2>
+      <p>الدوال تسهّل تنظيم الكود.</p>
+      <pre>
+function greet(name) {
+  return "مرحبا " + name;
+}
+
+console.log(greet("Roa’a"));
+      </pre>
+      <p>📝 الشرح: function تنفذ كود عند استدعائها.</p>
+    </div>
+
+    <!-- درس 5 -->
+    <div class="lesson-box">
+      <h2>Async / Await</h2>
+      <p>نستخدمها لجلب بيانات من API.</p>
+      <pre>
+async function fetchData() {
+  const res = await fetch('https://api.example.com');
+  const data = await res.json();
+  console.log(data);
+}
+      </pre>
+      <p>📝 الشرح: await تنتظر البيانات بدون تعليق الصفحة.</p>
+    </div>
+
+    <!-- جرب مهاراتك -->
+    <div class="lesson-box">
+      <h2>جرب مهاراتك ✍️</h2>
+      <p>اكتب كود JavaScript من اللي تعلمته:</p>
+
+      <textarea
+        id="studentJS"
+        placeholder="اكتب كود JavaScript هنا..."
+        style="
+          width:100%;
+          min-height:220px;
+          background:#0b1321;
+          color:#fff;
+          border:2px dashed #ffcc00;
+          border-radius:15px;
+          padding:15px;
+          font-family:monospace;
+        "
+      ></textarea>
+
+      <button class="btn" onclick="checkJS()">جرّب كودك</button>
+      <p id="jsFeedback" style="margin-top:10px; color:#ffcc00;"></p>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-back" onclick="go('courses')">رجوع للدورات</button>
+    </div>
+  </div>
+
+
+
+  <!-- دورة HTML & CSS -->
+ <div id="html_course" class="page">
+  <div class="box">
+    <h1>دورة HTML & CSS 💻</h1>
+    <p class="epic-text">
+      تصاميم احترافية و Responsive، مليان أمثلة وتمارين تطبيقية!
+    </p>
+
+    <!-- درس 1 -->
+    <div class="lesson-box">
+      <h2>HTML5 الأساسي</h2>
+      <p>
+        HTML هي لغة بناء الصفحات، نستخدمها لتقسيم المحتوى وعرضه.
+      </p>
+      <pre>
+&lt;header&gt;
+  &lt;h1&gt;ShineSphere&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;section&gt;
+  &lt;p&gt;أهلاً بكم في موقعنا&lt;/p&gt;
+&lt;/section&gt;
+      </pre>
+      <p>📝 الشرح: header لعنوان الصفحة و section لتنظيم المحتوى.</p>
+    </div>
+
+    <!-- درس 2 -->
+    <div class="lesson-box">
+      <h2>HTML Forms</h2>
+      <p>النماذج تستخدم لإدخال البيانات من المستخدم.</p>
+      <pre>
+&lt;form&gt;
+  &lt;input type="text" placeholder="اسمك"&gt;
+  &lt;input type="email" placeholder="بريدك"&gt;
+  &lt;button&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;
+      </pre>
+      <p>📝 الشرح: input لإدخال البيانات و button للإرسال.</p>
+    </div>
+
+    <!-- درس 3 -->
+    <div class="lesson-box">
+      <h2>CSS Flexbox</h2>
+      <p>Flexbox لترتيب العناصر بسهولة.</p>
+      <pre>
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+      </pre>
+      <p>📝 الشرح: justify-content لترتيب أفقي و align-items للعمودي.</p>
+    </div>
+
+    <!-- درس 4 -->
+    <div class="lesson-box">
+      <h2>CSS Grid</h2>
+      <p>Grid لإنشاء تخطيطات احترافية ومتجاوبة.</p>
+      <pre>
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+      </pre>
+      <p>📝 الشرح: auto-fit يخلي التصميم responsive تلقائيًا.</p>
+    </div>
+
+    <div class="lesson-box">
+      <h2>جرب مهاراتك ✍️</h2>
+      <p>اكتب كود JavaScript من اللي تعلمته:</p>
+
+      <textarea
+        id="studentJS"
+        placeholder="اكتب كود JavaScript هنا..."
+        style="
+          width:100%;
+          min-height:220px;
+          background:#0b1321;
+          color:#fff;
+          border:2px dashed #ffcc00;
+          border-radius:15px;
+          padding:15px;
+          font-family:monospace;
+        "
+      ></textarea>
+
+      <button class="btn" onclick="checkJS()">جرّب كودك</button>
+      <p id="jsFeedback" style="margin-top:10px; color:#ffcc00;"></p>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-back" onclick="go('courses')">رجوع للدورات</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function checkJS() {
+  const code = document.getElementById("studentJS").value;
+  const feedback = document.getElementById("jsFeedback");
+
+  if (code.trim() === "") {
+    feedback.innerText = "❌ اكتب كود أولاً";
+  } else {
+    feedback.innerText = "✅ ممتاز! كمل تدريبك 💪";
+  }
+}
+</script>
+
+  <!-- دورة تطوير الموبايل --><div id="mobile_course" class="page">
+  <div class="box">
+    <h1>دورة تطوير الموبايل 💡</h1>
+    <p class="epic-text">
+      Flutter لتطبيقات أندرويد و iOS بكود واحد، مليان مشاريع وأمثلة حية!
+    </p>
+
+    <!-- درس 1 -->
+    <div class="lesson-box">
+      <h2>أول تطبيق</h2>
+      <p>نبني تطبيق Flutter بسيط يظهر نص في منتصف الشاشة.</p>
+      <pre>class MyApp extends StatelessWidget {
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        body: Center(child: Text("ShineSphere App!"))
+      )
+    );
+  }
+}</pre>
+      <p>📝 شرح: استخدمنا <code>StatelessWidget</code> لأنه التطبيق بسيط.</p>
+    </div>
+
+    <!-- درس 2 -->
+    <div class="lesson-box">
+      <h2>State Management</h2>
+      <ul>
+        <li>Provider</li>
+        <li>Bloc</li>
+        <li>GetX</li>
+      </ul>
+    </div>
+
+    <!-- درس 3 -->
+    <div class="lesson-box">
+      <h2>Widgets متقدمة</h2>
+      <pre>Column(
+  children: [
+    Container(
+      height: 100,
+      width: 100,
+      color: Colors.blue,
+      child: Center(child: Text("Box"))
+    ),
+    ElevatedButton(
+      onPressed: () {},
+      child: Text("Click Me")
+    )
+  ],
+)</pre>
+    </div>
+
+    <!-- درس 4 -->
+    <div class="lesson-box">
+      <h2>مشاريع عملية</h2>
+      <ul>
+        <li>تطبيق توصيل</li>
+        <li>تطبيق متجر</li>
+        <li>تطبيق دردشة</li>
+        <li>تطبيق ملاحظات</li>
+      </ul>
+    </div>
+
+    <!-- درس 5 -->
+    <div class="lesson-box">
+      <h2>Integration مع APIs</h2>
+      <pre>Future<List<Post>> fetchPosts() async {
+  final response = await http.get(
+    Uri.parse('https://jsonplaceholder.typicode.com/posts')
+  );
+  if(response.statusCode == 200){
+    return parsePosts(response.body);
+  } else {
+    throw Exception("Failed to load posts");
+  }
+}</pre>
+    </div>
+
+    <!-- جرب مهاراتك -->
+    <div class="lesson-box">
+      <h2>جرب مهاراتك ✍️</h2>
+      <p>اكتب كود Flutter من اللي تعلمته:</p>
+
+      <textarea
+        id="studentCode"
+        placeholder="اكتب كود Flutter هنا..."
+        style="
+          width:100%;
+          min-height:220px;
+          background:#0b1321;
+          color:#fff;
+          border:2px dashed #ffcc00;
+          border-radius:15px;
+          padding:15px;
+          font-family:monospace;
+        "
+      ></textarea>
+
+      <button class="btn" onclick="checkCode()">جرّب كودك</button>
+      <p id="feedback" style="margin-top:10px;color:#ffcc00;"></p>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-back" onclick="go('courses')">رجوع للدورات</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function checkCode() {
+  const code = document.getElementById("studentCode").value;
+  const feedback = document.getElementById("feedback");
+
+  if (code.trim() === "") {
+    feedback.innerText = "❌ اكتب كود أولاً";
+  } else {
+    feedback.innerText = "✅ ممتاز! كمل يا بطل 💪";
+  }
+}
+</script>
+
+<!-- زر داخل القائمة -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const nav = document.querySelector(".nav");
+  if(nav){
+    nav.innerHTML += `<a onclick="go('video_page')">الفيديو</a>`;
+  }
+});
+</script>
+<!-- صفحة الفيديو كاملة -->
+<div id="video_page" class="page">
+
+  <style>
+    #video_page .box {
+      background: rgba(255,255,255,0.06);
+      border: 8px double var(--gold);
+      box-shadow: var(--glow-gold), inset 0 0 80px rgba(0,255,255,0.2);
+      text-align: center;
+    }
+
+    #video_page .video-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 60px 0;
+    }
+
+    #video_page video {
+      width: 80%;
+      max-width: 950px;
+      border-radius: 35px;
+      border: 6px double var(--gold);
+      box-shadow: 
+        var(--glow-gold),
+        0 0 60px rgba(0,255,255,0.4),
+        0 0 120px rgba(189,27,234,0.3);
+      background: #000;
+      transition: .6s;
+    }
+
+    #video_page video:hover {
+      transform: scale(1.03);
+      box-shadow: var(--glow-purple), 0 0 80px var(--cyan);
+    }
+  </style>
+
+  <div class="box">
+    <h1>الفيديو الرسمي لـ ShineSphere 🎥</h1>
+
+    <p class="epic-text">
+      اكتشف تجربة التعلم داخل منصتنا التفاعلية ✨
+    </p>
+
+    <div class="video-container">
+      <video controls>
+        <source src="كشف_أسرار_البرمجة__دليل_للمستقبل (2).mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو
+      </video>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-back" onclick="go('home')">رجوع للرئيسية</button>
+    </div>
+  </div>
+
+</div><!-- ========================= -->
+<!-- صفحة الكورسات -->
+<!-- ========================= -->
+
+<div id="courses_page">
+
+  <!-- العنوان -->
+
+  <div class="courses-title">
+
+    <h1>🎓 تعلم البرمجة</h1>
+
+    <p>
+      أفضل دورات البرمجة والتطوير والتصميم مجانًا 💻🔥
+    </p>
+
+  </div>
+
+  <!-- شبكة الفيديوهات -->
+
+  <div class="courses-grid">
+
+    <!-- HTML -->
+    <div class="course-card">
+
+      <img src="https://img.youtube.com/vi/qz0aGYrrlhU/maxresdefault.jpg">
+
+      <h2>تعلم HTML للمبتدئين</h2>
+
+      <iframe
+      src="https://www.youtube.com/embed/qz0aGYrrlhU"
+      allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <!-- CSS -->
+    <div class="course-card">
+
+      <img src="https://img.youtube.com/vi/yfoY53QXEnI/maxresdefault.jpg">
+
+      <h2>تعلم CSS كامل</h2>
+
+      <iframe
+      src="https://www.youtube.com/embed/yfoY53QXEnI"
+      allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <!-- JavaScript -->
+    <div class="course-card">
+
+      <img src="https://img.youtube.com/vi/W6NZfCO5SIk/maxresdefault.jpg">
+
+      <h2>احتراف JavaScript</h2>
+
+      <iframe
+      src="https://www.youtube.com/embed/W6NZfCO5SIk"
+      allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <!-- Python -->
+    <div class="course-card">
+
+      <img src="https://img.youtube.com/vi/_uQrJ0TkZlc/maxresdefault.jpg">
+
+      <h2>تعلم Python</h2>
+
+      <iframe
+      src="https://www.youtube.com/embed/_uQrJ0TkZlc"
+      allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <!-- React -->
+    <div class="course-card">
+
+      <img src="https://img.youtube.com/vi/w7ejDZ8SWv8/maxresdefault.jpg">
+
+      <h2>تعلم React.js</h2>
+
+      <iframe
+      src="https://www.youtube.com/embed/w7ejDZ8SWv8"
+      allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <!-- Flutter -->
+    <div class="course-card">
+
+      <img src="https://img.youtube.com/vi/1gDhl4leEzA/maxresdefault.jpg">
+
+      <h2>تعلم Flutter</h2>
+
+      <iframe
+      src="https://www.youtube.com/embed/1gDhl4leEzA"
+      allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <!-- C++ -->
+    <div class="course-card">
+
+      <img src="https://img.youtube.com/vi/vLnPwxZdW4Y/maxresdefault.jpg">
+
+      <h2>تعلم ++C</h2>
+
+      <iframe
+      src="https://www.youtube.com/embed/vLnPwxZdW4Y"
+      allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <!-- Git -->
+    <div class="course-card">
+
+      <img src="https://img.youtube.com/vi/RGOj5yH7evk/maxresdefault.jpg">
+
+      <h2>Git & GitHub</h2>
+
+      <iframe
+      src="https://www.youtube.com/embed/RGOj5yH7evk"
+      allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <!-- تصميم -->
+    <div class="course-card">
+
+      <img src="https://img.youtube.com/vi/3JluqTojuME/maxresdefault.jpg">
+
+      <h2>تعلم تصميم UI UX</h2>
+
+      <iframe
+      src="https://www.youtube.com/embed/3JluqTojuME"
+      allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <!-- SQL -->
+    <div class="course-card">
+
+      <img src="https://img.youtube.com/vi/HXV3zeQKqGY/maxresdefault.jpg">
+
+      <h2>تعلم SQL</h2>
+
+      <iframe
+      src="https://www.youtube.com/embed/HXV3zeQKqGY"
+      allowfullscreen>
+      </iframe>
+
+    </div>
+
+  </div>
+
+  <!-- زر الرجوع -->
+
+  <div class="back-area">
+
+    <button class="btn btn-back" onclick="closeCourses()" style="font-size:24px;padding:18px 40px;">
+      ⬅ الرجوع للرئيسية
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- CSS -->
+<!-- ========================= -->
+
+<style>
+
+#courses_page{
+
+display:none;
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100vw;
+height:100vh;
+
+overflow-y:auto;
+
+padding:40px;
+
+z-index:999999;
+
+background:
+linear-gradient(
+135deg,
+#000000,
+#02141a,
+#000000,
+#2a2200
+);
+
+font-family:Tahoma;
+direction:rtl;
+}
+
+/* العنوان */
+
+.courses-title{
+
+text-align:center;
+
+margin-bottom:60px;
+}
+
+.courses-title h1{
+
+font-size:65px;
+
+color:#00ffff;
+
+margin-bottom:15px;
+
+text-shadow:
+0 0 15px cyan,
+0 0 30px cyan,
+0 0 50px gold;
+}
+
+.courses-title p{
+
+font-size:25px;
+
+color:white;
+}
+
+/* الشبكة */
+
+.courses-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(350px,1fr));
+
+gap:35px;
+}
+
+/* الكرت */
+
+.course-card{
+
+background:
+linear-gradient(
+145deg,
+#0a0a0a,
+#111827
+);
+
+padding:18px;
+
+border-radius:30px;
+
+overflow:hidden;
+
+border:2px solid #00ffff33;
+
+box-shadow:
+0 0 20px #00ffff44,
+0 0 25px #ffd70033;
+
+transition:0.4s;
+}
+
+.course-card:hover{
+
+transform:
+translateY(-10px)
+scale(1.03);
+
+box-shadow:
+0 0 30px cyan,
+0 0 60px gold;
+}
+
+/* صورة الفيديو */
+
+.course-card img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+margin-bottom:15px;
+
+box-shadow:
+0 0 20px cyan;
+}
+
+/* العنوان */
+
+.course-card h2{
+
+text-align:center;
+
+color:gold;
+
+font-size:28px;
+
+margin-bottom:15px;
+
+text-shadow:
+0 0 10px gold;
+}
+
+/* الفيديو */
+
+.course-card iframe{
+
+width:100%;
+
+height:230px;
+
+border:none;
+
+border-radius:20px;
+
+box-shadow:
+0 0 20px cyan;
+}
+
+/* منطقة الرجوع */
+
+.back-area{
+
+display:flex;
+
+justify-content:center;
+
+margin-top:60px;
+
+margin-bottom:50px;
+}
+
+</style>
+</script>
+  <!-- الإنجازات -->
+   <div id="achievements" class="page">
+  <div class="box" style="background: rgba(189,27,234,0.1); border: 6px double var(--gold); box-shadow: var(--glow-purple);">
+    <h1>إنجازات الأساطير</h1>
+    <p class="epic-text">شاركنا إنجازك، أي شي حققته وأنت فخور فيه! 🌟</p>  
+
+    <div id="achievements_list" style="margin:50px 0; max-height:400px; overflow-y:auto; border: 4px solid rgba(255,255,255,0.2); border-radius:20px; padding:10px;">
+      <!-- هنا رح تظهر الإنجازات -->
+    </div>
+
+    <input id="achievement_input" type="text" placeholder="اكتب إنجازك يا أسطورة..." 
+      style="font-size:1.8rem;padding:25px;border-radius:40px;background:rgba(0,0,0,0.8);border:6px solid var(--gold);box-shadow:var(--glow-gold);width:85%;max-width:800px;margin:25px auto;display:block;color:#fff;">
+
+    <div class="btn-group">
+      <button class="btn" onclick="addAchievement()">أرسل الإنجاز</button>
+      <button class="btn btn-back" onclick="go('home')">رجوع</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function addAchievement() {
+  const input = document.getElementById('achievement_input');
+  const text = input.value.trim();
+  if(!text) {
+    alert("يا أسطورة، لازم تكتب إنجازك قبل الإرسال!");
+    return;
+  }
+
+  const list = document.getElementById('achievements_list');
+
+  // إنشاء عنصر جديد للإنجاز
+  const item = document.createElement('p');
+  item.style.background = "rgba(255,255,255,0.1)";
+  item.style.padding = "15px";
+  item.style.borderRadius = "20px";
+  item.style.margin = "10px 0";
+  item.style.fontSize = "1.7rem";
+  item.style.color = "#fff";
+  item.style.boxShadow = "0 0 10px rgba(255,215,0,0.6)";
+  item.textContent = text;
+
+  // إضافة الإنجاز في الأعلى
+  list.prepend(item);
+
+  // تفريغ الحقل بعد الإرسال
+  input.value = "";
+}
+</script>
+
+
+  <!-- الفعاليات -->
+   <div id="events" class="page">
+  <div id="mainEvents" class="box" style="background: linear-gradient(135deg, #0b0b14, #1a1a2e); color:#fff; padding:30px; border-radius:30px; box-shadow: 0 0 30px #6a00ff; text-align:center;">
+    <h1 style="text-align:center; font-size:3rem; text-shadow:0 0 20px var(--cyan);">🎮 تحديات البرمجة الأسطورية</h1>
+    <p class="epic-text" style="text-align:center; font-size:1.8rem; margin-bottom:40px;">اكسب النجوم وحقق إنجازاتك! كل فعالية عبارة عن تحدي صغير.</p>
+
+    <div class="grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:25px;">
+      <div class="card" style="border-color:var(--cyan); box-shadow:0 0 20px var(--cyan);">
+        <h3>ابدأ التحدي</h3>
+        <p>اختبر معلوماتك البرمجية!</p>
+        <button class="btn" onclick="startGame()">ابدأ اللعبة</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="challengeArea" style="display:none;"></div>
+</div>
+
+<style>
+
+
+#challengeResult {margin-top: 30px; font-size: 2rem; font-weight: bold; text-shadow:0 0 15px var(--gold),0 0 30px #ffdd33; transition: all 0.3s ease;}
+</style>
+
+<script>
+/* ====== أسئلة جاهزة ====== */
+const questions = [
+  {q:"ما وظيفة let في JavaScript؟", a:["تعريف متغير","طباعة","شرط"], c:0},
+  {q:"أي كود يطبع في console؟", a:["print()","console.log()","echo"], c:1},
+  {q:"HTML مسؤولة عن؟", a:["الهيكل","التصميم","المنطق"], c:0},
+  {q:"أي وسم للصور؟", a:["<img>","<a>","<div>"], c:0},
+  {q:"JavaScript تعمل داخل؟", a:["CSS","المتصفح","SQL"], c:1},
+  {q:"كيف تعرف مصفوفة؟", a:["let arr = []","let arr = {}","let arr = ()"], c:0},
+  {q:"أي كود يغير نص عنصر HTML؟", a:["element.innerHTML = 'text';","element.text()","document.write()"], c:0},
+  {q:"ما الفرق بين var و let؟", a:["var متغير عام، let محلي","لا فرق","let متغير عام، var محلي"], c:0},
+  {q:"أي وسم للروابط؟", a:["<link>","<a>","<href>"], c:1},
+  {q:"كيف تنشئ function؟", a:["function myFunc() {}","func myFunc() {}","def myFunc() {}"], c:0},
+  {q:"كم ناتج 2 + 3 × 4؟", a:["20","14","24"], c:1},
+  {q:"ما العدد التالي؟ 2,4,6,?", a:["8","10","12"], c:0},
+  {q:"نصف 60 يساوي؟", a:["20","30","40"], c:1},
+  {q:"إذا اليوم الخميس، غدًا؟", a:["الأربعاء","الجمعة","السبت"], c:1},
+  {q:"أيهم أكبر؟", a:["0.5","0.25","0.75"], c:2},
+  {q:"ما ناتج 10 ÷ 2 + 3؟", a:["5","8","10"], c:1},
+  {q:"حل للمعادلة: x+5=12", a:["x=7","x=5","x=12"], c:0},
+  {q:"إذا كانت الساعة 3، بعد ساعتين؟", a:["4","5","5"], c:1},
+  {q:"العدد الذي يقبل القسمة على 2 و3؟", a:["6","5","9"], c:0},
+  {q:"ما الرقم الذي يساوي مجموع 2+2×2؟", a:["6","8","4"], c:0},
+  {q:"CSS مسؤولة عن التصميم", a:["صح","خطأ"], c:0},
+  {q:"HTML لغة برمجة", a:["صح","خطأ"], c:1},
+  {q:"يمكن ربط JS مع HTML", a:["صح","خطأ"], c:0},
+  {q:"<div> عنصر هيكلي", a:["صح","خطأ"], c:0},
+  {q:"JavaScript تعمل بدون متصفح", a:["صح","خطأ"], c:1},
+  {q:"let x = 10; ينشئ متغير", a:["صح","خطأ"], c:0},
+  {q:"يمكن استخدام if بدون () في JS", a:["صح","خطأ"], c:1},
+  {q:"Math.random() تعطي رقم عشري", a:["صح","خطأ"], c:0},
+  {q:"HTML5 يدعم الفيديو مباشرة", a:["صح","خطأ"], c:0},
+  {q:"أي من التالي ينشئ كائن في JavaScript؟", a:["let obj = {}","let obj = []","let obj = ()"], c:0},
+];
+
+/* ====== متغيرات ====== */
+let currentIndex = 0;
+let score = 0;
+
+/* ====== بدء اللعبة ====== */
+function startGame(){
+  document.getElementById('mainEvents').style.display = 'none';
+  document.getElementById('challengeArea').style.display = 'block';
+  showQuestion();
+}
+
+/* ====== عرض السؤال ====== */
+function showQuestion(){
+  if(currentIndex >= questions.length){
+    document.getElementById('challengeArea').innerHTML = `
+      <div class="box" style="background: linear-gradient(135deg, #0b0b14,#1a1a2e); color:#fff; padding:30px; border-radius:30px; box-shadow:0 0 30px #6a00ff; text-align:center;">
+        <h1 style="font-size:3rem; text-shadow:0 0 20px var(--cyan);">🌟 انتهت اللعبة</h1>
+        <p style="font-size:1.8rem;">نتيجتك: ${score} / ${questions.length}</p>
+        <div class="btn-group">
+          <button class="btn btn-back" onclick="goBack()">🏠 رجوع</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const q = questions[currentIndex];
+  let html = `<div class="box" style="background: linear-gradient(135deg, #0b0b14,#1a1a2e); color:#fff; padding:30px; border-radius:30px; box-shadow:0 0 30px #6a00ff; text-align:center;">
+    <h2 style="font-size:2rem; text-shadow:0 0 15px var(--cyan);">${q.q}</h2>`;
+  q.a.forEach((ans,i)=>{
+    html += `<button class="btn" onclick="checkAnswer(${i})">${ans}</button>`;
+  });
+  html += `<div id="challengeResult"></div>
+    <div class="btn-group">
+      <button class="btn btn-back" onclick="goBack()">🏠 رجوع</button>
+    </div>
+  </div>`;
+  document.getElementById('challengeArea').innerHTML = html;
+}
+
+/* ====== التحقق من الإجابة ====== */
+function checkAnswer(i){
+  if(i === questions[currentIndex].c) score++;
+  currentIndex++;
+  showQuestion();
+}
+
+/* ====== الرجوع للصفحة الرئيسية ====== */
+function goBack(){
+  document.getElementById('challengeArea').style.display = 'none';
+  document.getElementById('mainEvents').style.display = 'block';
+  currentIndex = 0;
+  score = 0;
+}
+</script>
+
+
+  <!-- الأسئلة -->
+  <div id="faq" class="page">
+  <div class="box">
+    <h1>الأسئلة الشائعة</h1>
+    <p class="epic-text">كل الإجابات اللي تحتاجها!</p>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      كيف أسجل في الدورات؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">اختر الدورة → اضغط سجل → املأ البيانات → تم!</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل الدورات مجانية؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم، الدورات مجانية 100%.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل أحصل على شهادة بعد الانتهاء؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم، تحصل على شهادة رقمية معتمدة.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل الشهادة معترف بها؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">الشهادة تثبت مهاراتك ويمكن إضافتها للسيرة الذاتية.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل أحتاج خبرة مسبقة؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">لا، الدورات مناسبة للمبتدئين.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      ما مدة كل دورة؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">تختلف من دورة لأخرى حسب المحتوى.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل يمكن التعلم من الهاتف؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم، الموقع متجاوب مع جميع الأجهزة.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل يوجد اختبارات؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم، بعد كل وحدة يوجد اختبار.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل الاختبارات صعبة؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">مستواها متوسط ومناسبة للمحتوى.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل يمكن إعادة الاختبار؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم، يمكنك الإعادة أكثر من مرة.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل يوجد دعم فني؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم، دعم متوفر على مدار الساعة.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      كيف أتواصل مع الدعم؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">عن طريق صفحة التواصل أو الشات المباشر.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل يمكنني إيقاف الدورة مؤقتًا؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم، يمكنك المتابعة في أي وقت.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل الدورات مناسبة للطلاب؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم، مناسبة للطلاب ولكل الأعمار.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل يوجد واجبات؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">بعض الدورات تحتوي على تمارين عملية.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل أحتاج إنترنت دائم؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم أثناء مشاهدة المحتوى.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل يتم تحديث الدورات؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم، يتم تحديث المحتوى باستمرار.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل يوجد مجتمع للمتعلمين؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم، يوجد مجتمع تفاعلي.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل المحتوى باللغة العربية؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم، المحتوى عربي وبشرح مبسط.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل يمكنني اقتراح دورة؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">أكيد، يسعدنا اقتراحاتك.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل هناك شروط للانضمام؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">لا توجد شروط، فقط الرغبة في التعلم.</p>
+    </div>
+
+    <div class="accordion" onclick="this.classList.toggle('active'); this.nextElementSibling.classList.toggle('show')">
+      هل يمكنني حذف حسابي؟
+    </div>
+    <div class="panel">
+      <p class="epic-text">نعم، من خلال إعدادات الحساب.</p>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-back" onclick="go('home')">رجوع</button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- المكافآت --><div id="rewards" class="page">
+  <div class="box">
+    <h1>متجر المكافآت</h1>
+    <p class="epic-text">رصيدك: <span id="coins" style="color:var(--gold);font-size:3rem">7800</span> كوين</p>
+    <p class="epic-text">اكسب نقاطك وخذ جوائز حقيقية تخلي تجربتك بالمنصة مذهلة!</p>
+    
+    <div class="grid">
+      <!-- 1. دورة تفاعلية -->
+      <div class="card">
+        <h3>دورة تفاعلية متقدمة</h3>
+        <p>10,000 كوين</p>
+        <p>تعلم مهارات جديدة مع تطبيق عملي ومشاريع حقيقية.</p>
+        <button class="btn" onclick="buyReward(10000, 'دورة تفاعلية متقدمة')">اشترِ</button>
+      </div>
+
+      <!-- 2. شهادة إلكترونية + Badge -->
+      <div class="card">
+        <h3>شهادة إلكترونية + Badge فخم</h3>
+        <p>4,000 كوين</p>
+        <p>شهادة تضاف مباشرة لبروفايلك وتظهر لجميع الطلاب!</p>
+        <button class="btn" onclick="buyReward(4000, 'شهادة إلكترونية + Badge')">اطلب</button>
+      </div>
+
+      <!-- 3. تحدي VIP -->
+      <div class="card">
+        <h3>تحدي VIP تفاعلي</h3>
+        <p>18,000 كوين</p>
+        <p>تحديات صعبة ومكافآت كبيرة لكل من يكملها.</p>
+        <button class="btn" onclick="buyReward(18000, 'تحدي VIP تفاعلي')">اشترِ</button>
+      </div>
+
+      <!-- 4. جلسة مع خبير -->
+      <div class="card">
+        <h3>جلسة مع خبير</h3>
+        <p>12,000 كوين</p>
+        <p>جلسة 30 دقيقة مع محترف في المجال، نصائح واستشارات مباشرة.</p>
+        <button class="btn" onclick="buyReward(12000, 'جلسة مع خبير')">احجز</button>
+      </div>
+
+      <!-- 5. Avatar أو Theme للبروفايل -->
+      <div class="card">
+        <h3>Avatar / Theme فخم</h3>
+        <p>6,000 كوين</p>
+        <p>غيّر شكل ملفك الشخصي واجعله مميزاً بين جميع الطلاب.</p>
+        <button class="btn" onclick="buyReward(6000, 'Avatar/Theme فخم')">اشترِ</button>
+      </div>
+
+      <!-- 6. تحدي جماعي خاص -->
+      <div class="card">
+        <h3>تحدي جماعي خاص</h3>
+        <p>8,000 كوين</p>
+        <p>انضم لمجموعة صغيرة وابدأ تحديات مع زملائك، نقاط + جوائز جماعية.</p>
+        <button class="btn" onclick="buyReward(8000, 'تحدي جماعي خاص')">اشترك</button>
+      </div>
+
+      <!-- 7. مكافأة مفاجأة شهرية -->
+      <div class="card">
+        <h3>صندوق مفاجآت شهري</h3>
+        <p>5,000 كوين</p>
+        <p>احصل على مفاجآت تعليمية، Badge جديد، وحتى جوائز رقمية قيمة!</p>
+        <button class="btn" onclick="buyReward(5000, 'صندوق مفاجآت شهري')">افتحه</button>
+      </div>
+
+      <!-- 8. حصة مباشرة جماعية -->
+      <div class="card">
+        <h3>حصة مباشرة جماعية</h3>
+        <p>7,000 كوين</p>
+        <p>شارك في حصة مباشرة مع مدرس وطلاب آخرين، اسأل واستفد!</p>
+        <button class="btn" onclick="buyReward(7000, 'حصة مباشرة جماعية')">انضم</button>
+      </div>
+
+      <!-- 9. دليل تعلم خاص -->
+      <div class="card">
+        <h3>دليل تعلم شامل</h3>
+        <p>3,500 كوين</p>
+        <p>كتاب PDF تفاعلي يضم أهم المهارات والنصائح لكل طالب.</p>
+        <button class="btn" onclick="buyReward(3500, 'دليل تعلم شامل')">احصل عليه</button>
+      </div>
+
+      <!-- 10. Badge نادرة للملف الشخصي -->
+      <div class="card">
+        <h3>Badge نادرة</h3>
+        <p>2,500 كوين</p>
+        <p>اظهر بين الطلاب وكن من القلة المميزين!</p>
+        <button class="btn" onclick="buyReward(2500, 'Badge نادرة')">احصل عليه</button>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-back" onclick="go('home')">🏠 رجوع</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+  <!-- البروفايل -->
+   <div id="profile" class="page">
+  <div class="box" style="background: linear-gradient(135deg,#0b0b14,#1a1a2e); color:#fff; padding:40px; border-radius:30px; box-shadow:0 0 40px #6a00ff; max-width:900px; margin:auto;">
+    
+    <h1 id="studentName" style="font-size:3rem; text-shadow:0 0 20px var(--cyan); margin-bottom:10px;">اسم الطالب</h1>
+    <input id="inputName" type="text" placeholder="اكتب اسمك هنا" style="width:100%; padding:10px; font-size:1.5rem; margin-bottom:20px; border-radius:10px; border:2px solid var(--cyan); background:var(--card-bg); color:#fff;">
+    
+    <p id="studentTitle" style="font-size:1.5rem; color:var(--cyan); margin-bottom:30px;">اللقب أو الوصف</p>
+    <input id="inputTitle" type="text" placeholder="اكتب لقبك أو وصفك" style="width:100%; padding:10px; font-size:1.3rem; margin-bottom:30px; border-radius:10px; border:2px solid var(--cyan); background:var(--card-bg); color:#fff;">
+    
+    <section style="margin-bottom:30px;">
+      <h2 style="text-shadow:0 0 15px var(--cyan); border-bottom:2px solid var(--cyan); display:inline-block; padding-bottom:5px;">نبذة عني</h2>
+      <textarea id="studentBio" placeholder="اكتب نبذة عن نفسك" style="width:100%; padding:15px; margin-top:15px; border-radius:15px; border:2px solid var(--cyan); background:var(--card-bg); color:#fff; font-size:1.2rem; resize:none;"></textarea>
+    </section>
+    
+    <section style="margin-bottom:30px;">
+      <h2 style="text-shadow:0 0 15px var(--cyan); border-bottom:2px solid var(--cyan); display:inline-block; padding-bottom:5px;">الإنجازات والنقاط</h2>
+      <textarea id="studentAchievements" placeholder="اكتب إنجازاتك ونقاطك هنا" style="width:100%; padding:15px; margin-top:15px; border-radius:15px; border:2px solid var(--cyan); background:var(--card-bg); color:#fff; font-size:1.2rem; resize:none;"></textarea>
+    </section>
+    
+    <section style="margin-bottom:30px;">
+      <h2 style="text-shadow:0 0 15px var(--cyan); border-bottom:2px solid var(--cyan); display:inline-block; padding-bottom:5px;">المهارات</h2>
+      <textarea id="studentSkills" placeholder="اكتب مهاراتك هنا" style="width:100%; padding:15px; margin-top:15px; border-radius:15px; border:2px solid var(--cyan); background:var(--card-bg); color:#fff; font-size:1.2rem; resize:none;"></textarea>
+    </section>
+    
+    <section style="margin-bottom:30px;">
+      <h2 style="text-shadow:0 0 15px var(--cyan); border-bottom:2px solid var(--cyan); display:inline-block; padding-bottom:5px;">المشاريع</h2>
+      <textarea id="studentProjects" placeholder="اكتب مشاريعك هنا" style="width:100%; padding:15px; margin-top:15px; border-radius:15px; border:2px solid var(--cyan); background:var(--card-bg); color:#fff; font-size:1.2rem; resize:none;"></textarea>
+    </section>
+
+    <section style="margin-bottom:30px;">
+      <h2 style="text-shadow:0 0 15px var(--cyan); border-bottom:2px solid var(--cyan); display:inline-block; padding-bottom:5px;">تعليقات الطالب</h2>
+      <textarea id="studentComment" placeholder="اكتب تعليقك هنا..." style="width:100%; padding:15px; margin-top:15px; border-radius:15px; border:2px solid var(--cyan); background:var(--card-bg); color:#fff; font-size:1.2rem; resize:none;"></textarea>
+      <button class="btn" onclick="addComment()">أضف التعليق</button>
+      <ul id="commentList" style="margin-top:20px; font-size:1.2rem; line-height:2rem; list-style-type:circle; padding-left:20px;"></ul>
+    </section>
+
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="submitProfile()">🚀 إرسال البروفايل</button>
+      <button class="btn btn-back" onclick="go('home')">🏠 رجوع</button>
+    </div>
+    
+    <div id="submitMessage" style="margin-top:20px; font-size:1.5rem; font-weight:bold; color:#00ff99; display:none; text-align:center; text-shadow:0 0 10px #00ff99;"></div>
+  </div>
+</div>
+
+<script>
+// إضافة التعليقات
+function addComment(){
+  const commentText = document.getElementById('studentComment').value.trim();
+  if(commentText === '') return;
+  const li = document.createElement('li');
+  li.innerText = commentText;
+  document.getElementById('commentList').appendChild(li);
+  document.getElementById('studentComment').value = '';
+}
+
+// إرسال البروفايل
+function submitProfile(){
+  // نجمع البيانات كلها
+  const profileData = {
+    name: document.getElementById('inputName').value,
+    title: document.getElementById('inputTitle').value,
+    bio: document.getElementById('studentBio').value,
+    achievements: document.getElementById('studentAchievements').value,
+    skills: document.getElementById('studentSkills').value,
+    projects: document.getElementById('studentProjects').value,
+    comments: Array.from(document.getElementById('commentList').children).map(li => li.innerText)
+  };
+  
+  console.log("تم إرسال البيانات:", profileData); // للعرض فقط، ممكن ترسل للسيرفر
+  
+  // إظهار رسالة نجاح
+  const msg = document.getElementById('submitMessage');
+  msg.style.display = 'block';
+  msg.innerText = '✅ تم إرسال البروفايل بنجاح!';
+  
+  // مسح الحقول إذا تحب
+  // document.querySelectorAll('input, textarea').forEach(el=>el.value='');
+  // document.getElementById('commentList').innerHTML = '';
+}
+</script>
+
+
+  <!-- المطابقة --><div id="matching" class="page">
+  <div class="box" style="background: linear-gradient(135deg,#0b0b14,#1a1a2e); color:#fff; padding:30px; border-radius:30px; box-shadow:0 0 40px #6a00ff; max-width:1200px; margin:auto;">
+    <h1 style="text-align:center; font-size:3rem; text-shadow:0 0 20px var(--cyan);">المطابقة الذكية</h1>
+    <p class="epic-text" style="text-align:center; font-size:1.5rem; margin-bottom:30px;">دورلك على شريك دراسة بنفس مستواك!</p>
+    
+    <div class="grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:20px;">
+      
+      <div class="card" style="border-color:#00f5ff; box-shadow:0 0 20px #00f5ff;">
+        <h3>سارة - عمّان</h3>
+        <p>AI متقدمة</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا سارة! حابة نتعاون بمشروع AI سوا؟')">راسليها</button>
+      </div>
+      
+      <div class="card" style="border-color:#6a00ff; box-shadow:0 0 20px #6a00ff;">
+        <h3>عمر - إربد</h3>
+        <p>JavaScript متوسط</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا عمر! خلينا نشتغل على مشروع JS سوا.')">راسله</button>
+      </div>
+      
+      <div class="card" style="border-color:#ff00ff; box-shadow:0 0 20px #ff00ff;">
+        <h3>ليان - الزرقاء</h3>
+        <p>Flutter مبتدئة</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا ليان! بدنا ندرس Flutter سوا؟')">انضم لها</button>
+      </div>
+
+      <div class="card" style="border-color:#00ffff; box-shadow:0 0 20px #00ffff;">
+        <h3>هشام - عمان</h3>
+        <p>Python متقدمة</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا هشام! بدنا نشتغل على مشروع Python سوا.')">راسله</button>
+      </div>
+
+      <div class="card" style="border-color:#ff9900; box-shadow:0 0 20px #ff9900;">
+        <h3>نور - الرمثا</h3>
+        <p>AI مبتدئة</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا نور! حابة نتعاون في AI؟')">راسليها</button>
+      </div>
+
+      <div class="card" style="border-color:#33ff33; box-shadow:0 0 20px #33ff33;">
+        <h3>زياد - الكرك</h3>
+        <p>JavaScript متقدمة</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا زياد! نقدر نشتغل على JS سوا.')">راسله</button>
+      </div>
+
+      <div class="card" style="border-color:#ff3399; box-shadow:0 0 20px #ff3399;">
+        <h3>ميساء - معان</h3>
+        <p>Flutter متوسط</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا ميساء! ندرس Flutter سوا؟')">راسليها</button>
+      </div>
+
+      <div class="card" style="border-color:#66ccff; box-shadow:0 0 20px #66ccff;">
+        <h3>رامي - السلط</h3>
+        <p>Python متوسط</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا رامي! نشتغل على Python سوا؟')">راسله</button>
+      </div>
+
+      <div class="card" style="border-color:#ff6666; box-shadow:0 0 20px #ff6666;">
+        <h3>ليلى - الزرقاء</h3>
+        <p>AI متوسط</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا ليلى! بدنا ندرس AI مع بعض؟')">راسليها</button>
+      </div>
+
+      <div class="card" style="border-color:#ffcc00; box-shadow:0 0 20px #ffcc00;">
+        <h3>كريم - عمان</h3>
+        <p>JavaScript مبتدئ</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا كريم! نقدر نبدأ مشروع JS سوا.')">راسله</button>
+      </div>
+
+      <!-- نكمل باقي الطلاب بنفس الأسلوب -->
+      <div class="card" style="border-color:#33cc33; box-shadow:0 0 20px #33cc33;">
+        <h3>عالية - إربد</h3>
+        <p>Flutter متقدمة</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا عالية! ندرس Flutter سوا؟')">راسليها</button>
+      </div>
+
+      <div class="card" style="border-color:#cc33ff; box-shadow:0 0 20px #cc33ff;">
+        <h3>يوسف - مادبا</h3>
+        <p>Python مبتدئ</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا يوسف! نقدر نبدأ مشروع Python؟')">راسله</button>
+      </div>
+
+      <div class="card" style="border-color:#ff3399; box-shadow:0 0 20px #ff3399;">
+        <h3>هالة - الزرقاء</h3>
+        <p>AI متقدمة</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا هالة! ندرس AI سوا؟')">راسليها</button>
+      </div>
+
+      <div class="card" style="border-color:#66ffcc; box-shadow:0 0 20px #66ffcc;">
+        <h3>عادل - عمّان</h3>
+        <p>JavaScript متوسط</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا عادل! نقدر نعمل مشروع JS سوا.')">راسله</button>
+      </div>
+
+      <div class="card" style="border-color:#ffcc66; box-shadow:0 0 20px #ffcc66;">
+        <h3>ريما - إربد</h3>
+        <p>Flutter مبتدئة</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا ريما! ندرس Flutter سوا؟')">راسليها</button>
+      </div>
+
+      <div class="card" style="border-color:#33ffcc; box-shadow:0 0 20px #33ffcc;">
+        <h3>طارق - الكرك</h3>
+        <p>Python متقدمة</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا طارق! نقدر نعمل مشروع Python سوا.')">راسله</button>
+      </div>
+
+      <div class="card" style="border-color:#ccff33; box-shadow:0 0 20px #ccff33;">
+        <h3>ليلى - عمّان</h3>
+        <p>AI مبتدئة</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا ليلى! ندرس AI سوا؟')">راسليها</button>
+      </div>
+
+      <div class="card" style="border-color:#ff6666; box-shadow:0 0 20px #ff6666;">
+        <h3>سلمان - إربد</h3>
+        <p>JavaScript متقدمة</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا سلمان! نقدر نشتغل على JS سوا.')">راسله</button>
+      </div>
+
+      <div class="card" style="border-color:#66ccff; box-shadow:0 0 20px #66ccff;">
+        <h3>نور - الزرقاء</h3>
+        <p>Flutter متوسط</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا نور! ندرس Flutter سوا؟')">راسليها</button>
+      </div>
+
+      <div class="card" style="border-color:#ff33cc; box-shadow:0 0 20px #ff33cc;">
+        <h3>ياسر - عمان</h3>
+        <p>Python مبتدئ</p>
+        <button class="btn" onclick="go('chat'); addMessage('هلا ياسر! نقدر نبدأ مشروع Python سوا.')">راسله</button>
+      </div>
+
+    </div>
+    
+    <div class="btn-group">
+      <button class="btn btn-back" onclick="go('home')">🏠 رجوع</button>
+    </div>
+  </div>
+</div>
+
+  <!-- الشات -->
+  <div id="chat" class="page">
+    <div class="box">
+      <h1>الشات الأسطوري</h1>
+      <p class="epic-text">تراسل مع آلاف الطلاب، اسأل، شارك أفكارك، تعلم 24/7!</p>
+      <textarea id="chat_input" placeholder="اكتب رسالتك يا أسطورة..."></textarea>
+      <button class="btn" onclick="sendMessage()">أرسل الرسالة</button>
+      <div class="chat-box" id="chat_box"></div>
+      <div class="btn-group">
+        <button class="btn btn-back" onclick="go('home')">رجوع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- المدونة -->
+  <div id="blog" class="page">
+    <div class="box">
+      <h1>المدونة الأسطورية</h1>
+      <p class="epic-text">+250 مقال مليان قصص نجاح، نصائح ذهبية، أسرار برمجة، تجارب طلاب غيروا حياتهم!</p>
+      <p class="epic-text">اضغط على أي كارت واقرأ المقال الكامل!</p>
+      <div class="grid">
+        <div class="card" onclick="go('article1')">
+          <h3>من الصفر إلى 1.2 مليون دولار في سنة واحدة!</h3>
+          <p class="epic-text">قصة أحمد من الأردن، ترك وظيفته، بنى تطبيق Flutter، حقق ثروة خرافية!</p>
+          <small style="color:var(--cyan)">قبل 3 أيام • 28 ألف قراءة</small>
+        </div>
+        <div class="card" onclick="go('article2')">
+          <h3>صنعت بوت عربي يتفوق على ChatGPT.. وهذي الطريقة الكاملة!</h3>
+          <p class="epic-text">طالب خلص دورة AI، fine-tune نموذج، بنى بوت يفهم العامية 100%!</p>
+          <small style="color:var(--cyan)">قبل 5 أيام • 41 ألف قراءة</small>
+        </div>
+        <div class="card" onclick="go('article3')">
+          <h3>تركت وظيفتي براتب 800 دينار.. والآن أكسب 15 ألف شهرياً!</h3>
+          <p class="epic-text">قصة فاطمة من مصر بعد دورة JavaScript + React</p>
+          <small style="color:var(--cyan)">قبل 9 أيام • 63 ألف قراءة</small>
+        </div>
+        <div class="card" onclick="go('article4')">
+          <h3>أفضل 15 مشروع برمجة تبيعها بـ 5000$ وأكثر (2025)</h3>
+          <p class="epic-text">مشاريع جاهزة + كود + طريقة البيع على Upwork وFiverr</p>
+          <small style="color:var(--cyan)">قبل أسبوع • 56 ألف قراءة</small>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn" onclick="go('all_articles')">شوف كل المقالات (+250)</button>
+        <button class="btn btn-back" onclick="go('home')">رجوع</button>
+      </div>
+    </div>
+  </div>
+  <!-- اتصل بنا -->
+<div id="contact" class="page">
+  <div class="box" style="background: rgba(24,237,237,0.1); border: 6px double var(--gold); box-shadow: var(--glow-cyan);">
+    <h1>اتصل بنا الأسطورية</h1>
+    <p class="epic-text">شاركنا استفسارك أو اقتراحك، رح نرد عليك بأسرع وقت! ✨</p>  
+
+    <input id="name_input" type="text" placeholder="اسمك يا أسطورة..." 
+      style="font-size:1.8rem;padding:20px;border-radius:30px;background:rgba(0,0,0,0.8);border:4px solid var(--gold);box-shadow:var(--glow-gold);width:80%;max-width:600px;margin:15px auto;display:block;color:#fff;">
+
+    <input id="email_input" type="email" placeholder="إيميلك..." 
+      style="font-size:1.8rem;padding:20px;border-radius:30px;background:rgba(0,0,0,0.8);border:4px solid var(--gold);box-shadow:var(--glow-gold);width:80%;max-width:600px;margin:15px auto;display:block;color:#fff;">
+
+    <input id="subject_input" type="text" placeholder="موضوع الرسالة..." 
+      style="font-size:1.8rem;padding:20px;border-radius:30px;background:rgba(0,0,0,0.8);border:4px solid var(--gold);box-shadow:var(--glow-gold);width:80%;max-width:600px;margin:15px auto;display:block;color:#fff;">
+
+    <textarea id="message_input" placeholder="اكتب رسالتك يا أسطورة..." rows="5"
+      style="font-size:1.8rem;padding:20px;border-radius:30px;background:rgba(0,0,0,0.8);border:4px solid var(--gold);box-shadow:var(--glow-gold);width:80%;max-width:600px;margin:15px auto;display:block;color:#fff;"></textarea>
+
+    <div class="btn-group">
+      <button class="btn" onclick="sendContact(this)">أرسل الرسالة</button>
+      <button class="btn btn-back" onclick="go('home')">رجوع</button>
+    </div>
+
+    <div id="contact_msg" style="margin-top:40px;font-size:2rem;color:var(--gold);text-shadow: var(--glow-gold);min-height:50px;"></div>
+  </div>
+</div>
+
+<script>
+function sendContact(btn) {
+  const name = document.getElementById('name_input').value.trim();
+  const email = document.getElementById('email_input').value.trim();
+  const subject = document.getElementById('subject_input').value.trim();
+  const message = document.getElementById('message_input').value.trim();
+
+  if(!name || !email || !message) {
+    alert("يا أسطورة، الاسم والإيميل والرسالة لازم يتعبوا!");
+    return;
+  }
+
+  const msgBox = document.getElementById('contact_msg');
+  msgBox.innerHTML = `<strong>تم إرسال رسالتك 🚀</strong><br>
+                      <em>الاسم:</em> ${name}<br>
+                      <em>الإيميل:</em> ${email}<br>
+                      <em>الموضوع:</em> ${subject || "(لا يوجد)"}<br>
+                      <em>الرسالة:</em> ${message}`;
+
+  document.getElementById('name_input').style.display = "none";
+  document.getElementById('email_input').style.display = "none";
+  document.getElementById('subject_input').style.display = "none";
+  document.getElementById('message_input').style.display = "none";
+  if(btn) btn.style.display = "none";
+}
+</script>
+
+
+
+<!-- التعليقات -->
+<div id="comments" class="page">
+  <div class="box" style="background: rgba(189,27,234,0.1); border: 6px double var(--gold); box-shadow: var(--glow-purple);">
+    <h1>التعليقات الأسطورية</h1>
+    <p class="epic-text">شاركنا رأيك، اقتراحاتك، أو التجارب الخرافية اللي حصلت لك! ✨</p>
+    <div id="comments_list" style="margin:50px 0; max-height:400px; overflow-y:auto;">
+      <!-- هنا رح تظهر التعليقات -->
+    </div>
+    <input id="comment_input" type="text" placeholder="اكتب تعليقك يا أسطورة..." style="font-size:1.8rem;padding:25px;border-radius:40px;background:rgba(0,0,0,0.8);border:6px solid var(--gold);box-shadow:var(--glow-gold);width:85%;max-width:800px;margin:25px auto;display:block;color:#fff;">
+    <div class="btn-group">
+      <button class="btn" onclick="addComment()">أرسل التعليق</button>
+      <button class="btn btn-back" onclick="go('home')">رجوع</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function addComment() {
+    const input = document.getElementById('comment_input');
+    const list = document.getElementById('comments_list');
+    if(input.value.trim() !== '') {
+      const div = document.createElement('div');
+      div.textContent = input.value;
+      div.style.padding = '20px';
+      div.style.margin = '10px 0';
+      div.style.background = 'rgba(255,255,255,0.05)';
+      div.style.borderRadius = '30px';
+      div.style.border = '4px solid var(--cyan)';
+      div.style.boxShadow = 'var(--glow-cyan)';
+      list.appendChild(div);
+      input.value = '';
+      list.scrollTop = list.scrollHeight;
+    } else {
+      alert('اكتب تعليق يا أسطورة! ✍️');
+    }
+  }
+</script>
+
+
+  <!-- كل المقالات -->
+  <div id="all_articles" class="page">
+    <div class="box">
+      <h1>كل المقالات الأسطورية (+250)</h1>
+      <p class="epic-text">اختر أي مقال واقرأ القصة الكاملة والنصائح الذهبية!</p>
+      <div class="grid">
+        <div class="card">
+          <button class="btn" onclick="go('article1')">من الصفر إلى 1.2 مليون دولار</button>
+        </div>
+        <div class="card">
+          <button class="btn" onclick="go('article2')">بوت عربي يتفوق على ChatGPT</button>
+        </div>
+        <div class="card">
+          <button class="btn" onclick="go('article3')">تركت وظيفتي وربحت 15 ألف</button>
+        </div>
+        <div class="card">
+          <button class="btn" onclick="go('article4')">أفضل 15 مشروع 2025</button>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-back" onclick="go('blog')">رجوع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- المقالات الفردية -->
+  <div id="article1" class="page">
+    <div class="box">
+      <h1>من الصفر إلى 1.2 مليون دولار في سنة واحدة!</h1>
+      <div class="article-content">
+        <p>يا أسطورة! قصة أحمد من الأردن، كان موظف عادي براتب بسيط، خلص دورة Flutter في ShineSphere، ترك وظيفته، بنى تطبيق توصيل طعام محلي، سوق عليه على TikTok و Instagram، في الشهر الأول 500 مستخدم، الشهر السادس 50,000، السنة الأولى حقق 1.2 مليون دولار دخل صافي!</p>
+        <p>الخطوات الكاملة: تعلم Flutter، بناء MVP، Firebase backend، Google Maps integration، دفع إلكتروني، تسويق، توسع لدول تانية!</p>
+        <p>الأخطاء اللي تجنبها: ما ركز على الكمال في البداية، بدأ صغير، استمر يومياً.</p>
+        <p>النصائح الذهبية من أحمد: "ShineSphere غيرت حياتي، الدورة كانت سهلة وممتعة، والمجتمع دعمني في كل خطوة. إنت كمان تقدر، ابدأ اليوم!"</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-back" onclick="go('all_articles')">رجوع للمقالات</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="article2" class="page">
+    <div class="box">
+      <h1>صنعت بوت عربي يتفوق على ChatGPT.. وهذي الطريقة الكاملة!</h1>
+      <div class="article-content">
+        <p>طالب خلص دورة الذكاء الاصطناعي، جمع بيانات عربية ضخمة، fine-tune على Llama 3، أضاف RAG، وبنى واجهة!</p>
+        <p>النتيجة: بوت يجاوب بدقة 95%، 200,000 مستخدم!</p>
+        <p>الكود الأساسي:</p>
+        <pre>from transformers import pipeline
+chatbot = pipeline("text-generation", model="my-arabic-model")</pre>
+        <p>الخطوات، الروابط، النصائح!</p>
+        <p>ابدأ دورة AI واصنع بوتك!</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-back" onclick="go('all_articles')">رجوع</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="article3" class="page">
+    <div class="box">
+      <h1>تركت وظيفتي براتب 800 دينار.. والآن أكسب 15 ألف شهرياً!</h1>
+      <div class="article-content">
+        <p>قصة فاطمة من مصر، خلصت JavaScript + React، بدأت freelance على Upwork، أول شهر 500 دولار، السنة التانية 15 ألف شهرياً!</p>
+        <p>الخطوات، البورتفوليو، العملاء، النصائح!</p>
+        <p>إنتِ تقدري، ابدأي اليوم!</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-back" onclick="go('all_articles')">رجوع</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="article4" class="page">
+    <div class="box">
+      <h1>أفضل 15 مشروع برمجة تبيعها بـ 5000$ وأكثر (2025)</h1>
+      <div class="article-content">
+        <p>مشاريع جاهزة: متجر إلكتروني، بوت AI، تطبيق موبايل، dashboard، وأكثر!</p>
+        <p>كود جاهز، طريقة البيع، أسعار، منصات!</p>
+        <p>ابدأ مشروعك اليوم!</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-back" onclick="go('all_articles')">رجوع</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleNav() {
+      document.querySelector('.nav-links').classList.toggle('open');
+    }
+
+    function closeNav() {
+      document.querySelector('.nav-links').classList.remove('open');
+    }
+
+    function openCourses() {
+      document.getElementById('courses_page').style.display = 'block';
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCourses() {
+      document.getElementById('courses_page').style.display = 'none';
+      document.body.style.overflow = '';
+      go('home');
+    }
+
+    function go(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+      window.scrollTo(0, 0);
+      closeNav();
+    }
+
+    function openRegister(course) {
+      document.getElementById('reg_course').value = course;
+      go('register');
+    }
+
+    function handleRegister() {
+      const name = document.getElementById('reg_name').value.trim();
+      const email = document.getElementById('reg_email').value.trim();
+      const course = document.getElementById('reg_course').value;
+
+      if (!name || !email || !course) {
+        document.getElementById('reg_msg').textContent = "كمّل البيانات يا أسطورة 🙂";
+        return;
+      }
+
+      document.getElementById('reg_msg').textContent = `تم التسجيل بنجاح ${name}! 🚀`;
+
+      setTimeout(() => {
+        const map = {
+          'الذكاء الاصطناعي': 'ai_course',
+          'JavaScript': 'js_course',
+          'HTML & CSS': 'html_course',
+          'تطوير الموبايل': 'mobile_course'
+        };
+        go(map[course] || 'courses');
+      }, 2000);
+    }
+
+    let coins = 7800;
+    function buyReward(cost, item) {
+      if (coins >= cost) {
+        coins -= cost;
+        document.getElementById('coins').textContent = coins;
+        alert("✅ تم شراء " + item + "!");
+      } else {
+        alert("❌ ما عندك كوين كافي لشراء هذه المكافأة!");
+      }
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chat_input');
+      const val = input.value.trim();
+      if (!val) return;
+      const box = document.getElementById('chat_box');
+      const user = document.createElement('div');
+      user.className = 'user';
+      user.textContent = val;
+      box.appendChild(user);
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+
+      setTimeout(() => {
+        const bot = document.createElement('div');
+        bot.className = 'bot';
+        bot.textContent = "البوت: رسالتك وصلت يا أسطورة! كيف أساعدك؟";
+        box.appendChild(bot);
+        box.scrollTop = box.scrollHeight;
+      }, 800);
+    }
+
+    function addMessage(msg) {
+      const box = document.getElementById('chat_box');
+      const user = document.createElement('div');
+      user.className = 'user';
+      user.textContent = msg;
+      box.appendChild(user);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.querySelectorAll('.accordion').forEach(acc => {
+      acc.onclick = function() {
+        this.classList.toggle('active');
+        this.nextElementSibling.classList.toggle('show');
+      };
+    });
+
+    document.addEventListener('click', function(e) {
+      const nav = document.querySelector('.nav');
+      const toggle = document.querySelector('.nav-toggle');
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) {
+        closeNav();
+      }
+    });
+  </script>
+
+</body>
+
+</html>

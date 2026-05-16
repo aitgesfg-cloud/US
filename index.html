@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTEC GO | Dashboard</title>
+    <link rel="icon" type="image/jpeg" href="WhatsApp Image 2026-05-14 at 7.24.59 PM.jpeg">
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- Premium Animated Background Orbs -->
+<div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+</div>
+
+<!-- Splash Intro Overlay (shows first before landing) -->
+<div id="splash-overlay" class="splash-overlay">
+    <div class="splash-bg"></div>
+    <div class="splash-content">
+        <div class="splash-logo-wrapper">
+            <h1 class="splash-logo">BTEC <span class="splash-logo-accent">GO</span></h1>
+            <div class="splash-logo-line"></div>
+            <p class="splash-tagline">منصة الطلاب الرقمية</p>
+        </div>
+        <div class="splash-image-wrapper">
+            <div class="splash-glow-ring"></div>
+            <div class="splash-glow-ring-2"></div>
+            <img src="WhatsApp Image 2026-05-14 at 7.17.41 PM.jpeg" alt="BTEC GO" class="splash-image" id="splash-img">
+        </div>
+        <div class="splash-footer">
+            <div class="splash-loader">
+                <div class="splash-loader-bar"></div>
+            </div>
+            <button class="splash-skip-btn" onclick="hideSplash()">
+                تخطي <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Landing Page Overlay (shown before login) -->
+<div id="landing-overlay" class="landing-overlay">
+    <div class="landing-content">
+        <div class="landing-hero">
+            <h1 class="landing-title">BTEC <span style="color: var(--gold);">GO</span></h1>
+            <div class="landing-image-wrapper" style="margin: 2rem 0;">
+                <img src="WhatsApp Image 2026-05-14 at 6.08.28 PM.jpeg" alt="BTEC GO" style="max-width: 400px; width: 100%; border-radius: 20px; box-shadow: 0 0 30px rgba(0, 212, 212, 0.3);">
+            </div>
+            <p class="landing-subtitle">منصة الطلاب الرقمية لتعلم تقنية المعلومات</p>
+            <p class="landing-desc">
+                منصة متكاملة لطلاب BTEC IT تجمع بين الدورات التفاعلية، 
+                الفيديوهات التعليمية، التحديات الذكية، والمكتبة الرقمية. 
+                ابدأ رحلتك نحو الاحتراف التقني اليوم.
+            </p>
+            <div class="landing-features">
+                <div class="landing-feature">
+                    <i class="fas fa-graduation-cap text-cyan"></i>
+                    <span>دورات BTEC</span>
+                </div>
+                <div class="landing-feature">
+                    <i class="fas fa-puzzle-piece text-gold"></i>
+                    <span>تحديات تفاعلية</span>
+                </div>
+                <div class="landing-feature">
+                    <i class="fas fa-video text-purple"></i>
+                    <span>فيديوهات تعليمية</span>
+                </div>
+                <div class="landing-feature">
+                    <i class="fas fa-robot text-cyan"></i>
+                    <span>مساعد ذكي</span>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-landing" onclick="showLoginForm()">
+                ابدأ الآن <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Login Overlay -->
+<div id="login-overlay" class="login-overlay" style="display: none;">
+    <div class="glass-card login-card text-center">
+        <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+            <h1 class="title-gradient" style="font-size: 3.5rem; margin: 0;">BTEC GO</h1>
+        </div>
+        <p class="text-dim mb-4">بوابتك لإتقان تقنية المعلومات</p>
+        
+        <form onsubmit="handleLogin(event)">
+            <div class="mb-4" style="text-align: right;">
+                <label class="text-cyan mb-2" style="display:block; font-weight: bold;"><i class="fas fa-user"></i> اسم الطالب الكامل</label>
+                <input type="text" id="login-name" class="form-control w-100" placeholder="أدخل اسمك الثلاثي..." required style="padding: 1.2rem; font-size: 1.1rem; border-radius: 16px;">
+            </div>
+            <div class="mb-4" style="text-align: right;">
+                <label class="text-gold mb-2" style="display:block; font-weight: bold;"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                <input type="email" id="login-email" class="form-control w-100" placeholder="example@email.com" required style="padding: 1.2rem; font-size: 1.1rem; border-radius: 16px; direction: ltr; text-align: left;">
+            </div>
+            <button type="submit" class="btn btn-primary w-100" style="font-size: 1.3rem; padding: 1.2rem; border-radius: 16px; box-shadow: var(--shadow-glow-cyan); margin-top: 1rem;">
+                تسجيل الدخول والبدء <i class="fas fa-rocket"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Floating Accessibility Button & Panel -->
+<div class="floating-a11y" onclick="toggleA11yPanel()" aria-label="إعدادات الوصول السريعة" title="إعدادات الوصول">
+    <i class="fas fa-universal-access"></i>
+</div>
+<div class="a11y-panel" id="a11y-panel">
+    <h3 class="mb-2"><i class="fas fa-cog text-cyan"></i> وصول سريع</h3>
+    <div class="setting-row">
+        <span>حجم الخط</span>
+        <input type="range" id="quick-font-size" min="0.8" max="1.5" step="0.1" value="1" onchange="updateA11ySettings('fontScale', this.value)">
+    </div>
+    <div class="setting-row">
+        <span>تباين عالٍ</span>
+        <label class="toggle-switch">
+            <input type="checkbox" id="quick-high-contrast" onchange="updateA11ySettings('highContrast', this.checked)">
+            <span class="slider-toggle"></span>
+        </label>
+    </div>
+    <div class="setting-row">
+        <span>مؤشر التركيز</span>
+        <label class="toggle-switch">
+            <input type="checkbox" id="quick-focus" onchange="updateA11ySettings('focusIndicator', this.checked)">
+            <span class="slider-toggle"></span>
+        </label>
+    </div>
+    <button class="btn btn-outline w-100 mt-2" onclick="go('accessibility', document.querySelectorAll('.nav-item')[1]); toggleA11yPanel();" style="padding: 0.5rem; font-size: 0.9rem;">
+        المزيد من الإعدادات
+    </button>
+</div>
+
+<!-- Global Lightbox -->
+<dialog class="lightbox" id="global-lightbox">
+    <div style="text-align: right; margin-bottom: 1rem; width: 100%;">
+        <button class="btn btn-primary" onclick="closeLightbox()" style="padding: 0.5rem 1.5rem; font-size: 1rem; border-radius: 12px;">
+            <i class="fas fa-arrow-right"></i> رجوع
+        </button>
+    </div>
+    <div class="lightbox-content" id="lightbox-content">
+        <!-- Content injected by JS -->
+    </div>
+</dialog>
+
+<div class="app-container">
+
+    <!-- ==========================================
+         Sidebar Navigation
+         ========================================== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header" style="height: auto; padding: 1.5rem; text-align: center; border-bottom: 1px solid var(--border-glass); display: flex; align-items: center; justify-content: center;">
+            <span class="sidebar-logo title-gradient" style="font-size: 2rem; font-weight: 800; display: block;">BTEC GO</span>
+        </div>
+        
+        <div class="sidebar-user" onclick="go('profile', document.querySelectorAll('.nav-item')[14])" style="cursor: pointer;" title="الانتقال للملف الشخصي">
+            <div class="user-avatar" id="sidebar-avatar">
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+            <h3 class="user-name" id="sidebar-name">طالب متميز</h3>
+            <span class="user-level" id="sidebar-coins"><i class="fas fa-coins"></i> 7800 كوين</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" onclick="go('home', this)">
+                <i class="fas fa-home"></i> الرئيسية
+            </button>
+            <button class="nav-item" onclick="go('accessibility', this)">
+                <i class="fas fa-universal-access"></i> إعدادات الوصول
+            </button>
+            <button class="nav-item" onclick="go('btec', this)">
+                <i class="fas fa-graduation-cap"></i> دورات BTEC IT
+            </button>
+            <button class="nav-item" onclick="go('resources', this)">
+                <i class="fas fa-book-reader"></i> مكتبة الموارد
+            </button>
+            <button class="nav-item" onclick="go('gallery', this)">
+                <i class="fas fa-images"></i> المهام العملية
+            </button>
+            <button class="nav-item" onclick="go('quiz', this)">
+                <i class="fas fa-puzzle-piece"></i> تحدّي المعلومات
+            </button>
+            <button class="nav-item" onclick="go('achievements', this)">
+                <i class="fas fa-trophy"></i> إنجازاتي
+            </button>
+            <button class="nav-item" onclick="go('courses', this)">
+                <i class="fas fa-laptop-code"></i> بيئة التعلم
+            </button>
+            <button class="nav-item" onclick="go('calculator', this)">
+                <i class="fas fa-calculator"></i> حاسبة المعدل
+            </button>
+            <button class="nav-item" onclick="go('matching', this)">
+                <i class="fas fa-users"></i> المطابقة الذكية
+            </button>
+            <button class="nav-item" onclick="go('rewards', this)">
+                <i class="fas fa-gift"></i> المكافآت
+            </button>
+            <button class="nav-item" onclick="go('blog', this)">
+                <i class="fas fa-book-open"></i> المدونة
+            </button>
+            <button class="nav-item" onclick="go('comments', this)">
+                <i class="fas fa-comments"></i> التعليقات العامة
+            </button>
+            <button class="nav-item" onclick="go('contact', this)">
+                <i class="fas fa-envelope"></i> اتصل بنا
+            </button>
+            <button class="nav-item" onclick="go('support', this)">
+                <i class="fas fa-headset"></i> الدعم الفني
+            </button>
+            <button class="nav-item" onclick="go('chat', this)">
+                <i class="fas fa-robot"></i> الشات الذكي
+            </button>
+            <button class="nav-item" onclick="go('profile', this)">
+                <i class="fas fa-user-cog"></i> الملف الشخصي
+            </button>
+        </nav>
+    </aside>
+    <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- ==========================================
+         Main Workspace
+         ========================================== -->
+    <main class="main-wrapper">
+        
+        <!-- Topbar -->
+        <header class="topbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button id="global-back-btn" class="btn-icon" style="display: none; width: 40px; height: 40px; font-size: 1rem;" onclick="navigateBack()" title="رجوع">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="page-title" id="page-title">
+                    <i class="fas fa-home text-cyan"></i> الرئيسية
+                </div>
+            </div>
+            
+            <div class="topbar-utils">
+                <div class="search-box" style="position: relative;">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="global-search" placeholder="ابحث عن دورة، مقال، أو مهمة..." aria-label="بحث عام" oninput="handleGlobalSearch(this.value)" onblur="setTimeout(() => { if(document.getElementById('search-results')) document.getElementById('search-results').classList.remove('active'); }, 200)" onfocus="if(this.value.trim() !== '') handleGlobalSearch(this.value)">
+                    <div id="search-results" class="search-results"></div>
+                </div>
+                
+                <button type="button" class="btn-icon mobile-toggle" aria-label="القائمة الجانبية" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+
+            <!-- 1. HOME VIEW -->
+            <section id="view-home" class="view-section active">
+                <div class="hero-banner">
+                    <div class="hero-content">
+                        <h1 class="title-gradient" style="font-size: 2.5rem; margin-bottom: 1rem;">مرحباً بك في المستقبل! 🚀</h1>
+                        <p style="font-size: 1.2rem; color: var(--text-dim); margin-bottom: 2rem;">
+                            BTEC GO<br>
+                            منصّة تجمعنا للنجاح والطموح ✨<br>
+                            نتعلّم، نتواصل، ونصنع مستقبلنا سوا 🚀<br>
+                            مكان لكل طالب BTEC يبحث عن الإبداع والتطوّر 📚💻<br>
+                            مع BTEC GO… طريقك للتعلّم يبدأ بخطوة وينطلق بلا حدود 🌍
+                        </p>
+                        <button class="btn btn-primary" onclick="go('courses', document.querySelectorAll('.nav-item')[7])">
+                            متابعة التعلم <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                    <div class="hero-image" style="max-width: 600px; z-index: 1; display: flex; gap: 30px; align-items: center; justify-content: center;">
+                        <img src="WhatsApp Image 2026-05-14 at 6.08.28 PM.jpeg" alt="صورة 1" style="width: 280px; height: 280px; border-radius: 15px; object-fit: cover; box-shadow: 0 0 30px rgba(0, 212, 212, 0.4); animation: floatLeft 3s ease-in-out infinite;">
+                        <img src="WhatsApp Image 2026-05-14 at 7.24.59 PM.jpeg" alt="صورة 2" style="width: 280px; height: 280px; border-radius: 15px; object-fit: cover; box-shadow: 0 0 30px rgba(240, 185, 11, 0.4); animation: floatRight 3s ease-in-out infinite;">
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon gold"><i class="fas fa-star"></i></div>
+                        <div>
+                            <div class="stat-value text-gold">4</div>
+                            <div class="stat-label">دورات مكتملة</div>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon cyan"><i class="fas fa-bolt"></i></div>
+                        <div>
+                            <div class="stat-value text-cyan">12</div>
+                            <div class="stat-label">أيام متتالية</div>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-medal"></i></div>
+                        <div>
+                            <div class="stat-value text-purple">Top 5%</div>
+                            <div class="stat-label">تصنيفك</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="mb-4">المسارات المقترحة لك</h2>
+                <div class="grid-cards">
+                    <div class="glass-card">
+                        <h3 class="text-cyan mb-2"><i class="fas fa-robot"></i> الذكاء الاصطناعي</h3>
+                        <p class="text-dim mb-4">ابنِ أول نموذج ذكاء اصطناعي لك باستخدام بايثون.</p>
+                        <button class="btn btn-outline" onclick="openCourse('ai')">بدء المسار</button>
+                    </div>
+                    <div class="glass-card">
+                        <h3 class="text-gold mb-2"><i class="fab fa-js"></i> إتقان جافاسكريبت</h3>
+                        <p class="text-dim mb-4">تعلم برمجة الويب الديناميكية وبناء تطبيقات حديثة.</p>
+                        <button class="btn btn-outline" onclick="openCourse('js')">بدء المسار</button>
+                    </div>
+                    <div class="glass-card">
+                        <h3 class="text-purple mb-2"><i class="fas fa-mobile-alt"></i> تطوير الموبايل</h3>
+                        <p class="text-dim mb-4">أنشئ تطبيقات iOS و Android باستخدام Flutter.</p>
+                        <button class="btn btn-outline" onclick="openCourse('mobile')">بدء المسار</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ACCESSIBILITY SETTINGS VIEW -->
+            <section id="view-accessibility" class="view-section">
+                <div class="glass-card mx-auto" style="max-width: 800px;">
+                    <h2 class="mb-4"><i class="fas fa-universal-access text-cyan"></i> إعدادات الوصول</h2>
+                    <p class="text-dim mb-4">قم بتخصيص واجهة المنصة بما يتناسب مع احتياجاتك البصرية والحركية.</p>
+                    
+                    <div class="setting-row">
+                        <div>
+                            <div class="font-weight-bold" style="font-size: 1.1rem; margin-bottom: 0.25rem;">حجم الخط (Font Size)</div>
+                            <div class="text-dim" style="font-size: 0.9rem;">تكبير أو تصغير النصوص في جميع أنحاء الموقع.</div>
+                        </div>
+                        <input type="range" id="a11y-font-size" min="0.8" max="1.5" step="0.1" value="1" onchange="updateA11ySettings('fontScale', this.value)">
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <div class="font-weight-bold" style="font-size: 1.1rem; margin-bottom: 0.25rem;">التباين العالي (High Contrast)</div>
+                            <div class="text-dim" style="font-size: 0.9rem;">تحويل الألوان لتصبح أكثر وضوحاً وحدة لدعم الرؤية.</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="a11y-high-contrast" onchange="updateA11ySettings('highContrast', this.checked)">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <div class="font-weight-bold" style="font-size: 1.1rem; margin-bottom: 0.25rem;">تقليل الحركة (Reduce Motion)</div>
+                            <div class="text-dim" style="font-size: 0.9rem;">إيقاف الانتقالات والحركات الجمالية للمساعدة في التركيز.</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="a11y-reduce-motion" onchange="updateA11ySettings('reduceMotion', this.checked)">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <div class="font-weight-bold" style="font-size: 1.1rem; margin-bottom: 0.25rem;">التباعد بين الأحرف (Letter Spacing)</div>
+                        </div>
+                        <input type="range" id="a11y-letter-spacing" min="0" max="5" step="0.5" value="0" onchange="updateA11ySettings('letterSpacing', this.value)">
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <div class="font-weight-bold" style="font-size: 1.1rem; margin-bottom: 0.25rem;">التباعد بين الكلمات (Word Spacing)</div>
+                        </div>
+                        <input type="range" id="a11y-word-spacing" min="0" max="10" step="1" value="0" onchange="updateA11ySettings('wordSpacing', this.value)">
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <div class="font-weight-bold" style="font-size: 1.1rem; margin-bottom: 0.25rem;">مؤشر القارئ الآلي (Focus Indicator)</div>
+                            <div class="text-dim" style="font-size: 0.9rem;">إبراز العنصر المحدد بإطار ذهبي عريض عند التنقل بلوحة المفاتيح.</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="a11y-focus" onchange="updateA11ySettings('focusIndicator', this.checked)">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+
+                    <button class="btn btn-outline mt-4 w-100" onclick="resetA11ySettings()"><i class="fas fa-undo"></i> استعادة الافتراضيات</button>
+                </div>
+            </section>
+
+            <!-- 3. BTEC IT COURSES VIEW -->
+            <section id="view-btec" class="view-section">
+                <h1 class="title-gradient mb-2">دورات BTEC IT</h1>
+                <p class="text-dim mb-4">مسارات وشروحات مرئية لدعم طلاب البتك من المستوى الأول للثالث.</p>
+                
+                <div class="tabs-header">
+                    <button class="tab-btn active" onclick="switchBtecTab(1)">المستوى الأول</button>
+                    <button class="tab-btn" onclick="switchBtecTab(2)">المستوى الثاني</button>
+                    <button class="tab-btn" onclick="switchBtecTab(3)">المستوى الثالث</button>
+                </div>
+
+                <div id="btec-tab-1" class="tab-content active">
+                    <div class="grid-cards" id="btec-grid-1"></div>
+                </div>
+                <div id="btec-tab-2" class="tab-content">
+                    <div class="grid-cards" id="btec-grid-2"></div>
+                </div>
+                <div id="btec-tab-3" class="tab-content">
+                    <div class="grid-cards" id="btec-grid-3"></div>
+                </div>
+            </section>
+
+            <!-- NEW: RESOURCES LIBRARY VIEW -->
+            <section id="view-resources" class="view-section">
+                <div class="glass-card mb-4" style="text-align: center; background: linear-gradient(135deg, rgba(240, 185, 11, 0.1), rgba(0,0,0,0));">
+                    <h1 class="title-gradient mb-2">مكتبة الكتب المدرسية</h1>
+                    <p class="text-dim">اختر صفك وفصلك الدراسي لتصفح الكتب المقررة.</p>
+                </div>
+
+                <div class="tabs-header" style="justify-content: center; flex-wrap: wrap; gap: 0.5rem;">
+                    <button class="tab-btn active" onclick="switchResourceGrade('10')" style="font-size: 1.1rem;">العاشر</button>
+                    <button class="tab-btn" onclick="switchResourceGrade('11')" style="font-size: 1.1rem;">الأول ثانوي</button>
+                    <button class="tab-btn" onclick="switchResourceGrade('12')" style="font-size: 1.1rem;">التوجيهي</button>
+                </div>
+
+                <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                    <button class="btn btn-outline semester-btn active" onclick="switchResourceSemester('1', this)" style="padding: 0.5rem 2rem; border-color: var(--gold); color: var(--gold);">الفصل الأول</button>
+                    <button class="btn btn-outline semester-btn" onclick="switchResourceSemester('2', this)" style="padding: 0.5rem 2rem;">الفصل الثاني</button>
+                    <button class="btn btn-outline semester-btn" onclick="switchResourceSemester('3', this)" style="padding: 0.5rem 2rem;">الفصل الثالث</button>
+                </div>
+
+                <div class="resource-controls">
+                    <div class="resource-search">
+                        <i class="fas fa-search"></i>
+                        <input type="search" placeholder="ابحث عن كتاب، وحدة أو كلمة مفتاحية..." aria-label="بحث في مكتبة الموارد" oninput="handleResourceSearch(this.value)">
+                    </div>
+                    <div class="resource-meta">
+                        <span id="resources-count" class="text-dim">عرض جميع الكتب</span>
+                    </div>
+                </div>
+
+                <div class="grid-cards" id="resources-grid">
+                    <!-- Injected by JS -->
+                </div>
+            </section>
+
+            <!-- 4. GALLERY VIEW -->
+            <section id="view-gallery" class="view-section">
+                <h1 class="title-gradient mb-2">معرض المهام العملية</h1>
+                <p class="text-dim mb-4">إنجازات وصور طلاب البتك أثناء التطبيق العملي للشبكات والبرمجة.</p>
+                <div class="grid-cards" id="gallery-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
+                    <!-- Injected by JS -->
+                </div>
+            </section>
+
+            <!-- 5. QUIZ VIEW -->
+            <section id="view-quiz" class="view-section">
+                <div id="quiz-setup">
+                    <div style="text-align: right; margin-bottom: 1rem;">
+                        <button class="btn btn-outline" onclick="go('home', document.querySelectorAll('.nav-item')[0])" style="padding: 0.5rem 1rem; font-size: 0.9rem; border-radius: 12px;">
+                            <i class="fas fa-arrow-right"></i> رجوع للرئيسية
+                        </button>
+                    </div>
+                    <h1 class="title-gradient mb-4" style="text-align: center;">تحدّي المعلومات IT 🧠</h1>
+                    <p class="text-dim mb-8" style="text-align: center;">اختبر معلوماتك العميقة. اختر التخصص الذي تود اختباره، لديك 30 ثانية لكل سؤال!</p>
+                    
+                    <div class="glass-card mx-auto" style="max-width: 600px;">
+                        <h3 class="mb-4 text-center">اختر فئة التحدي:</h3>
+                        <div class="form-group">
+                            <select id="quiz-category" class="form-control" style="background: rgba(0,0,0,0.5);">
+                                <option value="all">جميع الفئات (تحدي شامل)</option>
+                                <option value="networking">الشبكات</option>
+                                <option value="ai">الذكاء الاصطناعي</option>
+                                <option value="oop">البرمجة الكائنية الموجهة (OOP)</option>
+                                <option value="cyber">الأمن السيبراني والخصوصية</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-gold w-100 mt-4" onclick="startQuiz()">ابدأ التحدي <i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+
+                <div id="quiz-active" style="display: none; max-width: 800px; margin: 0 auto;">
+                    <div style="text-align: right; margin-bottom: 1rem;">
+                        <button class="btn btn-outline" onclick="abortQuiz()" style="padding: 0.5rem 1rem; font-size: 0.9rem; border-radius: 12px; border-color: var(--danger); color: var(--danger);">
+                            <i class="fas fa-times"></i> إنهاء التحدي
+                        </button>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <span class="text-gold" style="font-weight: bold;" id="quiz-progress-text">سؤال 1 / 10</span>
+                        <span class="text-danger" style="font-weight: bold; font-size: 1.2rem;"><i class="fas fa-stopwatch"></i> <span id="quiz-timer">30</span></span>
+                    </div>
+                    <div class="progress-bar mb-4"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+                    
+                    <div class="glass-card mb-4" style="text-align: center;">
+                        <h2 id="quiz-question-text" style="font-size: 1.5rem; line-height: 1.6; margin-bottom: 2rem;"></h2>
+                        <div id="quiz-options-container" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <!-- Options injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quiz-results" style="display: none; text-align: center; max-width: 600px; margin: 0 auto;">
+                    <div class="glass-card">
+                        <div style="text-align: right; margin-bottom: 1rem;">
+                            <button class="btn btn-outline" onclick="resetQuizUI()" style="padding: 0.5rem 1rem; font-size: 0.9rem; border-radius: 12px;">
+                                <i class="fas fa-arrow-right"></i> رجوع للبداية
+                            </button>
+                        </div>
+                        <i class="fas fa-trophy mb-4" style="font-size: 4rem; color: var(--gold);"></i>
+                        <h2 class="mb-2">انتهى التحدي!</h2>
+                        <p class="text-dim mb-4" id="quiz-msg"></p>
+                        <div style="font-size: 3rem; font-weight: 900; color: var(--cyan); margin-bottom: 2rem;" id="quiz-score-display">0 / 100</div>
+                        <button class="btn btn-primary" onclick="resetQuizUI()"><i class="fas fa-redo"></i> العب مرة أخرى</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. ACHIEVEMENTS VIEW -->
+            <section id="view-achievements" class="view-section">
+                <h1 class="title-gradient title-glow mb-2">إنجازاتي المميزة</h1>
+                <p class="text-dim mb-4" style="font-size: 1.1rem;">وثّق نجاحاتك، مشاريعك، والشهادات التي حصلت عليها لتبرز تميزك.</p>
+                
+                <div class="glass-card mb-8">
+                    <h3 class="mb-4"><i class="fas fa-plus-circle text-gold"></i> إضافة إنجاز جديد</h3>
+                    <form id="achievement-form" onsubmit="addAchievement(event)">
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-edit"></i> مسمى الإنجاز</label>
+                            <input type="text" id="achv-title" class="form-control" placeholder="مثال: أنهيت مشروع تخرج الشبكات بامتياز" required>
+                        </div>
+                        <div class="grid-dashboard" style="grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-link"></i> رابط المشروع (اختياري)</label>
+                                <input type="url" id="achv-link" class="form-control" placeholder="https://github.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-image"></i> رابط الصورة (اختياري)</label>
+                                <input type="url" id="achv-img" class="form-control" placeholder="https://image-url.com/...">
+                            </div>
+                        </div>
+                        <div style="text-align: left;">
+                            <button type="submit" class="btn btn-gold" style="min-width: 200px;">حفظ الإنجاز <i class="fas fa-check-circle"></i></button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="grid-cards" id="achievements-grid">
+                    <!-- Injected by JS -->
+                </div>
+            </section>
+
+            <!-- 8. BLOG (ENHANCED) VIEW -->
+            <section id="view-blog" class="view-section">
+                <h1 class="title-gradient mb-4">المدونة التقنية</h1>
+                <p class="text-dim mb-4">تصفح أحدث المقالات، قصص النجاح، ونصائح سوق العمل.</p>
+                <div class="grid-cards" id="blog-grid">
+                    <!-- Injected by JS -->
+                </div>
+            </section>
+
+            <section id="view-blog-detail" class="view-section">
+                <button class="btn btn-outline mb-4" onclick="go('blog', document.querySelectorAll('.nav-item')[10])"><i class="fas fa-arrow-right"></i> العودة للمدونة</button>
+                <div class="glass-card mx-auto" style="max-width: 800px;">
+                    <img id="bd-img" src="" style="width: 100%; border-radius: 12px; margin-bottom: 2rem; display: none;">
+                    <h1 class="title-gradient mb-2" id="bd-title"></h1>
+                    <div style="display: flex; gap: 1rem; color: var(--text-dim); margin-bottom: 2rem; font-size: 0.9rem;">
+                        <span><i class="fas fa-user text-cyan"></i> <span id="bd-author"></span></span>
+                        <span><i class="fas fa-calendar text-gold"></i> <span id="bd-date"></span></span>
+                        <span><i class="fas fa-eye text-purple"></i> <span id="bd-views"></span> مشاهدة</span>
+                    </div>
+                    <div id="bd-content" style="line-height: 1.8; font-size: 1.1rem; color: var(--text-main);"></div>
+                </div>
+            </section>
+
+            <!-- 9. CONTACT US VIEW -->
+            <section id="view-contact" class="view-section">
+                <div class="glass-card mx-auto" style="max-width: 600px;">
+                    <h1 class="title-gradient text-center mb-4"><i class="fas fa-envelope-open-text"></i> اتصل بنا</h1>
+                    <p class="text-dim text-center mb-4">لديك استفسار أو اقتراح؟ يسعدنا تواصلك معنا.</p>
+                    
+                    <form id="contact-form" novalidate onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label">الاسم الكامل *</label>
+                            <input type="text" id="contact-name" class="form-control" required onblur="validateField(this)">
+                            <div class="text-danger mt-1" style="display:none; font-size:0.85rem;" id="err-name">الاسم مطلوب.</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">البريد الإلكتروني *</label>
+                            <input type="email" id="contact-email" class="form-control" required onblur="validateEmail(this)">
+                            <div class="text-danger mt-1" style="display:none; font-size:0.85rem;" id="err-email">يرجى إدخال بريد إلكتروني صحيح.</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">الموضوع</label>
+                            <input type="text" id="contact-subject" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">رسالتك *</label>
+                            <textarea id="contact-message" class="form-control" required onblur="validateField(this)"></textarea>
+                            <div class="text-danger mt-1" style="display:none; font-size:0.85rem;" id="err-msg">الرسالة مطلوبة.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">إرسال الرسالة <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SUPPORT VIEW -->
+            <section id="view-support" class="view-section">
+                <div class="glass-card mx-auto" style="max-width: 800px;">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <i class="fas fa-headset" style="font-size: 3rem; color: var(--cyan); margin-bottom: 1rem;"></i>
+                        <h1 class="title-gradient mb-2">الدعم الفني</h1>
+                        <p class="text-dim">فريقنا التقني جاهز لمساعدتك. أرسل تذكرتك وسنرد عليك في أقرب وقت.</p>
+                    </div>
+
+                    <form id="support-form" onsubmit="handleSupportSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-user text-cyan"></i> الاسم الكامل *</label>
+                            <input type="text" id="support-name" class="form-control" placeholder="اسمك الكامل" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-envelope text-gold"></i> البريد الإلكتروني *</label>
+                            <input type="email" id="support-email" class="form-control" placeholder="example@email.com" required dir="ltr" style="text-align: left;">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-tag text-purple"></i> قسم المشكلة</label>
+                            <select id="support-category" class="form-control" style="background: rgba(0,0,0,0.5);">
+                                <option value="technical">مشكلة تقنية في المنصة</option>
+                                <option value="course">مشكلة في محتوى الدورة</option>
+                                <option value="account">مشكلة في الحساب والتسجيل</option>
+                                <option value="payment">مشكلة في المكافآت والكوين</option>
+                                <option value="other">استفسار عام</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-heading text-cyan"></i> عنوان التذكرة *</label>
+                            <input type="text" id="support-subject" class="form-control" placeholder="ملخص مختصر للمشكلة" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-comment-dots text-gold"></i> وصف المشكلة بالتفصيل *</label>
+                            <textarea id="support-message" class="form-control" placeholder="اشرح المشكلة بالتفصيل، وما الخطوات التي قمت بها..." style="min-height: 180px;" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-paperclip text-purple"></i> رابط أو صورة توضيحية (اختياري)</label>
+                            <input type="url" id="support-attachment" class="form-control" placeholder="https://example.com/screenshot.png">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100" style="font-size: 1.2rem; padding: 1.2rem;">
+                            <i class="fas fa-paper-plane"></i> إرسال تذكرة الدعم
+                        </button>
+                    </form>
+                </div>
+
+                <div class="glass-card mx-auto mt-4" style="max-width: 800px;">
+                    <h3 class="mb-4"><i class="fas fa-question-circle text-gold"></i> الأسئلة الشائعة</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div class="glass-card" style="padding: 1.2rem; cursor: pointer;" onclick="this.querySelector('.faq-answer').style.display = this.querySelector('.faq-answer').style.display === 'none' ? 'block' : 'none'">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <strong><i class="fas fa-chevron-left text-cyan"></i> كيف يمكنني تغيير كلمة المرور؟</strong>
+                                <i class="fas fa-plus-circle text-gold"></i>
+                            </div>
+                            <div class="faq-answer" style="display: none; margin-top: 1rem; color: var(--text-dim);">
+                                حالياً يتم تسجيل الدخول باستخدام الاسم والبريد الإلكتروني. يمكنك تعديل بياناتك من صفحة الملف الشخصي.
+                            </div>
+                        </div>
+                        <div class="glass-card" style="padding: 1.2rem; cursor: pointer;" onclick="this.querySelector('.faq-answer').style.display = this.querySelector('.faq-answer').style.display === 'none' ? 'block' : 'none'">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <strong><i class="fas fa-chevron-left text-cyan"></i> كيف أحصل على الكوين؟</strong>
+                                <i class="fas fa-plus-circle text-gold"></i>
+                            </div>
+                            <div class="faq-answer" style="display: none; margin-top: 1rem; color: var(--text-dim);">
+                                يمكنك كسب الكوين من خلال: إكمال التحديات (1 كوين لكل سؤال صحيح)، المشاركة في التعليقات، وإنجاز الدورات.
+                            </div>
+                        </div>
+                        <div class="glass-card" style="padding: 1.2rem; cursor: pointer;" onclick="this.querySelector('.faq-answer').style.display = this.querySelector('.faq-answer').style.display === 'none' ? 'block' : 'none'">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <strong><i class="fas fa-chevron-left text-cyan"></i> هل المنصة مجانية؟</strong>
+                                <i class="fas fa-plus-circle text-gold"></i>
+                            </div>
+                            <div class="faq-answer" style="display: none; margin-top: 1rem; color: var(--text-dim);">
+                                نعم! منصة BTEC GO مجانية بالكامل لطلاب BTEC IT. جميع الدورات والفيديوهات والتحديات متاحة بدون أي رسوم.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. PUBLIC COMMENTS VIEW -->
+            <section id="view-comments" class="view-section">
+                <h1 class="title-gradient mb-2">التعليقات العامة</h1>
+                <p class="text-dim mb-4">شارك رأيك واسأل المجتمع، وتفاعل مع الزملاء.</p>
+                <div class="glass-card mb-8" style="padding: 2rem; background: linear-gradient(135deg, rgba(0, 212, 212, 0.05), transparent);">
+                    <h3 class="mb-4"><i class="fas fa-pencil-alt text-cyan"></i> اترك تعليقك أو استفسارك</h3>
+                    <form onsubmit="addComment(event)">
+                        <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                            <div class="user-avatar" style="width: 50px; height: 50px; margin: 0; font-size: 1.2rem; flex-shrink: 0;">
+                                <i class="fas fa-user-edit"></i>
+                            </div>
+                            <div style="flex: 1;">
+                                <textarea id="comment-input" class="form-control" placeholder="بماذا تفكر؟ اطرح سؤالاً أو شاركنا رأيك في المنصة..." style="min-height: 100px; border-radius: 16px; margin-bottom: 1rem; padding: 1rem; font-size: 1.1rem;" required></textarea>
+                                <div style="display: flex; justify-content: flex-end;">
+                                    <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem; border-radius: 12px; font-weight: bold;">
+                                        نشر التعليق <i class="fas fa-paper-plane" style="margin-right: 0.5rem;"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="comments-list" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <!-- Injected by JS -->
+                </div>
+            </section>
+
+            <!-- OLDER VIEWS (Courses List, Course Detail, Matching, Rewards, Chat, Profile) -->
+            <!-- COURSES LIST VIEW -->
+            <section id="view-courses" class="view-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <div>
+                        <h1 class="title-gradient mb-2">بيئة التعلم المتكاملة</h1>
+                        <p class="text-dim">اختر مسارك التعليمي وابدأ رحلة الاحتراف اليوم.</p>
+                    </div>
+                    <div class="glass-card" style="padding: 0.8rem 1.5rem; border-radius: 12px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-graduation-cap text-cyan" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);">الدورات المتاحة</div>
+                            <div style="font-weight: bold; color: var(--cyan);">8 مسارات تقنية</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-cards">
+                    <!-- AI -->
+                    <div class="glass-card course-card" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; text-align: center;">
+                        <div class="course-info" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                            <div class="course-icon text-cyan" style="width: 60px; height: 60px; font-size: 2rem; background: rgba(0, 212, 212, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(0, 212, 212, 0.2);"><i class="fas fa-robot"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.25rem; margin-bottom: 5px;">الذكاء الاصطناعي</h3>
+                                <p class="text-dim" style="font-size: 0.85rem;">من الصفر للاحتراف باستخدام Python</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" style="margin-top: 15px; padding: 0.8rem;" onclick="openCourse('ai')">دخول المسار <i class="fas fa-chevron-left"></i></button>
+                    </div>
+
+                    <!-- JS -->
+                    <div class="glass-card course-card" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; text-align: center;">
+                        <div class="course-info" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                            <div class="course-icon text-gold" style="width: 60px; height: 60px; font-size: 2rem; background: rgba(255, 193, 7, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 193, 7, 0.2);"><i class="fab fa-js"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.25rem; margin-bottom: 5px;">JavaScript & DOM</h3>
+                                <p class="text-dim" style="font-size: 0.85rem;">احترف البرمجة التفاعلية</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" style="margin-top: 15px; padding: 0.8rem;" onclick="openCourse('js')">دخول المسار <i class="fas fa-chevron-left"></i></button>
+                    </div>
+
+                    <!-- HTML -->
+                    <div class="glass-card course-card" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; text-align: center;">
+                        <div class="course-info" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                            <div class="course-icon" style="color:#E34F26; width: 60px; height: 60px; font-size: 2rem; background: rgba(227, 79, 38, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(227, 79, 38, 0.2);"><i class="fab fa-html5"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.25rem; margin-bottom: 5px;">HTML & CSS</h3>
+                                <p class="text-dim" style="font-size: 0.85rem;">تصميم واجهات احترافية Responsive</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" style="margin-top: 15px; padding: 0.8rem;" onclick="openCourse('html')">دخول المسار <i class="fas fa-chevron-left"></i></button>
+                    </div>
+
+                    <!-- Flutter -->
+                    <div class="glass-card course-card" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; text-align: center;">
+                        <div class="course-info" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                            <div class="course-icon text-purple" style="width: 60px; height: 60px; font-size: 2rem; background: rgba(168, 85, 247, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(168, 85, 247, 0.2);"><i class="fas fa-mobile-alt"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.25rem; margin-bottom: 5px;">تطوير الموبايل بـ Flutter</h3>
+                                <p class="text-dim" style="font-size: 0.85rem;">تطبيقات كروس بلاتفورم</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" style="margin-top: 15px; padding: 0.8rem;" onclick="openCourse('mobile')">دخول المسار <i class="fas fa-chevron-left"></i></button>
+                    </div>
+
+                    <!-- Cyber -->
+                    <div class="glass-card course-card" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; text-align: center;">
+                        <div class="course-info" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                            <div class="course-icon" style="color: #ef4444; width: 60px; height: 60px; font-size: 2rem; background: rgba(239, 68, 68, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(239, 68, 68, 0.2);"><i class="fas fa-shield-alt"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.25rem; margin-bottom: 5px;">الأمن السيبراني</h3>
+                                <p class="text-dim" style="font-size: 0.85rem;">حماية الأنظمة واختبار الاختراق</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" style="margin-top: 15px; padding: 0.8rem;" onclick="openCourse('cyber')">دخول المسار <i class="fas fa-chevron-left"></i></button>
+                    </div>
+
+                    <!-- SQL -->
+                    <div class="glass-card course-card" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; text-align: center;">
+                        <div class="course-info" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                            <div class="course-icon" style="color: #10b981; width: 60px; height: 60px; font-size: 2rem; background: rgba(16, 185, 129, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(16, 185, 129, 0.2);"><i class="fas fa-database"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.25rem; margin-bottom: 5px;">قواعد البيانات SQL</h3>
+                                <p class="text-dim" style="font-size: 0.85rem;">إدارة البيانات وتصميم الجداول</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" style="margin-top: 15px; padding: 0.8rem;" onclick="openCourse('sql')">دخول المسار <i class="fas fa-chevron-left"></i></button>
+                    </div>
+
+                    <!-- Design -->
+                    <div class="glass-card course-card" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; text-align: center;">
+                        <div class="course-info" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                            <div class="course-icon" style="color: #f472b6; width: 60px; height: 60px; font-size: 2rem; background: rgba(244, 114, 182, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(244, 114, 182, 0.2);"><i class="fas fa-paint-brush"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.25rem; margin-bottom: 5px;">UI/UX Design</h3>
+                                <p class="text-dim" style="font-size: 0.85rem;">تصميم واجهات المستخدم العصرية</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" style="margin-top: 15px; padding: 0.8rem;" onclick="openCourse('design')">دخول المسار <i class="fas fa-chevron-left"></i></button>
+                    </div>
+
+                    <!-- Node -->
+                    <div class="glass-card course-card" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; text-align: center;">
+                        <div class="course-info" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                            <div class="course-icon" style="color: #6366f1; width: 60px; height: 60px; font-size: 2rem; background: rgba(99, 102, 241, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(99, 102, 241, 0.2);"><i class="fab fa-node-js"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.25rem; margin-bottom: 5px;">Node.js Backend</h3>
+                                <p class="text-dim" style="font-size: 0.85rem;">بناء خوادم سريعة وقابلة للتوسع</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" style="margin-top: 15px; padding: 0.8rem;" onclick="openCourse('node')">دخول المسار <i class="fas fa-chevron-left"></i></button>
+                    </div>
+
+                    <!-- Hardware -->
+                    <div class="glass-card course-card" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; text-align: center;">
+                        <div class="course-info" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                            <div class="course-icon" style="color: #f59e0b; width: 60px; height: 60px; font-size: 2rem; background: rgba(245, 158, 11, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(245, 158, 11, 0.2);"><i class="fas fa-tools"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.25rem; margin-bottom: 5px;">صيانة الحاسوب والشبكات</h3>
+                                <p class="text-dim" style="font-size: 0.85rem;">التعامل مع العتاد والشبكات عملياً</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" style="margin-top: 15px; padding: 0.8rem;" onclick="openCourse('hardware')">دخول المسار <i class="fas fa-chevron-left"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COURSE DETAIL -->
+            <section id="view-course-detail" class="view-section">
+                <div style="margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between;">
+                    <button class="btn btn-outline" style="padding: 0.5rem 1.5rem;" onclick="go('courses', document.querySelectorAll('.nav-item')[7])">
+                        <i class="fas fa-arrow-right"></i> رجوع للمسارات
+                    </button>
+                    <div class="glass-card" style="padding: 0.5rem 1.5rem; display: flex; align-items: center; gap: 1rem;">
+                        <span class="text-dim" style="font-size: 0.9rem;">تقدمك في هذه الدورة:</span>
+                        <div style="width: 150px; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; position: relative; overflow: hidden;">
+                            <div id="course-progress-bar" style="position: absolute; left: 0; top: 0; height: 100%; width: 35%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan);"></div>
+                        </div>
+                        <span id="course-progress-text" class="text-cyan" style="font-weight: bold;">35%</span>
+                    </div>
+                </div>
+
+                <div class="course-split" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; position: relative;">
+                    <!-- Enrollment Overlay with Form -->
+                    <div id="course-enroll-overlay" class="glass-card" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.95); backdrop-filter: blur(25px); border-radius: 20px; padding: 2rem; border: 2px solid rgba(0, 212, 212, 0.2);">
+                        <div class="enroll-visual-effect" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; opacity: 0.1;">
+                            <div class="shimmer" style="position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent); transform: skewX(-20deg); animation: shimmer 3s infinite;"></div>
+                        </div>
+                        
+                        <div id="enroll-icon-container" class="stat-icon mb-4" style="width: 100px; height: 100px; font-size: 3rem; background: rgba(0, 212, 212, 0.1); color: var(--cyan); border: 1px solid var(--cyan); box-shadow: 0 0 30px rgba(0,212,212,0.2); animation: pulse-glow 2s infinite;">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+
+                        <h2 class="title-gradient mb-2" style="font-size: 2rem;" id="enroll-title">انضم للمسار التقني</h2>
+                        <p class="text-dim mb-4" style="text-align: center; font-size: 1rem; max-width: 450px;">أنت على وشك دخول أحد أقوى المسارات التعليمية في BTEC GO. أكمل بياناتك لتصلك شهادة الإتمام عند الانتهاء.</p>
+                        
+                        <div class="glass-card" style="width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 1.2rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 2rem; border-radius: 20px;">
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 0.9rem; color: var(--cyan);"><i class="fas fa-id-card"></i> الاسم الكامل للمتدرب</label>
+                                <input type="text" id="enroll-name" class="form-control" placeholder="أدخل اسمك كما في الهوية" style="background: rgba(0,0,0,0.3); border-radius: 10px;">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 0.9rem; color: var(--cyan);"><i class="fas fa-envelope"></i> البريد الجامعي المعتمد</label>
+                                <input type="email" id="enroll-email" class="form-control" placeholder="student@btec.edu.jo" dir="ltr" style="text-align: left; background: rgba(0,0,0,0.3); border-radius: 10px;">
+                            </div>
+                            <button class="btn btn-primary w-100" style="padding: 1.2rem; margin-top: 0.5rem; border-radius: 14px; font-weight: 800; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;" onclick="enrollInCourse()">
+                                تسجيل وانضمام الآن <i class="fas fa-bolt"></i>
+                            </button>
+                            <button class="btn btn-link w-100" style="color: var(--text-dim); font-size: 0.9rem; text-decoration: none;" onclick="go('courses', document.querySelectorAll('.nav-item')[7])">
+                                <i class="fas fa-times"></i> إلغاء الطلب والعودة
+                            </button>
+                        </div>
+                        <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-dim);">
+                            <i class="fas fa-shield-alt text-cyan"></i> جميع بياناتك مشفرة ومحمية وفق معايير BTEC GO
+                        </div>
+                    </div>
+
+                    <div class="course-main-content">
+                        <div class="glass-card" style="margin-bottom: 1.5rem;">
+                            <h1 class="title-gradient mb-2" id="course-title"></h1>
+                            <p class="text-dim" id="course-desc"></p>
+                        </div>
+                        
+                        <div id="course-lessons"></div>
+                        
+                        <div class="course-playground glass-card" style="margin-top: 2rem;">
+                            <div class="playground-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <span><i class="fas fa-code text-gold"></i> المختبر البرمجي (Playground)</span>
+                                <button class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;" onclick="runCode()">تنفيذ البرمجية <i class="fas fa-play"></i></button>
+                            </div>
+                            <textarea class="playground-editor" id="code-editor" spellcheck="false" style="min-height: 250px; background: #0a0e14; border: 1px solid var(--border-glass);"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="course-sidebar">
+                        <div class="glass-card mb-4">
+                            <h3 class="mb-4"><i class="fas fa-book-reader text-cyan"></i> مصادر إضافية</h3>
+                            <div id="course-resources" style="display: flex; flex-direction: column; gap: 1rem;">
+                                <!-- Resources injected by JS -->
+                            </div>
+                        </div>
+
+                        <div class="glass-card" style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), transparent);">
+                            <h3 class="mb-2"><i class="fas fa-question-circle text-purple"></i> هل تحتاج لمساعدة؟</h3>
+                            <p class="text-dim mb-4" style="font-size: 0.9rem;">يمكنك سؤال ShineBot أو زملائك في منتدى الطلاب.</p>
+                            <button class="btn btn-outline w-100 mb-2" onclick="go('chat', document.querySelectorAll('.nav-item')[4])">اسأل الذكاء الاصطناعي</button>
+                            <button class="btn btn-outline w-100" onclick="go('comments', document.querySelectorAll('.nav-item')[5])">مجتمع الطلاب</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MATCHING VIEW -->
+            <section id="view-matching" class="view-section">
+                <h1 class="title-gradient mb-4">المطابقة الذكية</h1>
+                <p class="text-dim mb-4">اعثر على شركاء دراسة قريبين من مستواك.</p>
+                <div class="grid-cards" id="matching-grid"></div>
+            </section>
+
+            <!-- REWARDS VIEW -->
+            <section id="view-rewards" class="view-section">
+                <div class="hero-banner" style="background: linear-gradient(135deg, rgba(240,185,11,0.25), rgba(0,0,0,0)); padding: 4rem; border-radius: 32px; border: 1px solid rgba(240,185,11,0.1); margin-bottom: 3rem;">
+                    <div class="hero-content">
+                        <h1 class="text-gold title-glow mb-4" style="font-size: 2.5rem;"><i class="fas fa-shopping-cart"></i> متجر المكافآت الأسطورية</h1>
+                        <p class="text-dim" style="font-size: 1.2rem; max-width: 600px;">حوّل نقاطك التي اكتسبتها من التعلم والتحديات إلى جوائز تقنية واشتراكات حقيقية!</p>
+                    </div>
+                    <div style="text-align: center; background: rgba(0,0,0,0.3); padding: 2rem; border-radius: 24px; border: 1px solid rgba(240,185,11,0.2); backdrop-filter: blur(10px);">
+                        <span style="font-size: 3.5rem; font-weight: 900; font-family: 'Orbitron'; line-height: 1;" class="text-gold" id="rewards-coins">7800</span>
+                        <div class="text-gold" style="font-weight: bold; margin-top: 0.5rem; letter-spacing: 2px;">رصيدك الحالي</div>
+                    </div>
+                </div>
+                
+                <div class="grid-cards" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem;">
+                    <!-- VIP Course -->
+                    <div class="glass-card text-center" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div class="stat-icon gold mx-auto mb-4" style="margin: 0 auto;"><i class="fas fa-crown"></i></div>
+                            <h3 class="mb-2">دورة متقدمة VIP</h3>
+                            <p class="text-dim mb-4" style="font-size: 0.9rem;">وصول كامل لأي دورة مدفوعة من اختيارك في مجالات البرمجة المتقدمة.</p>
+                        </div>
+                        <div>
+                            <div class="text-gold mb-4" style="font-weight: bold; font-size: 1.2rem;"><i class="fas fa-coins"></i> 10,000 كوين</div>
+                            <button class="btn btn-gold w-100" onclick="buyItem(10000, 'دورة VIP')">استبدال الآن</button>
+                        </div>
+                    </div>
+
+                    <!-- Cloud Subscription -->
+                    <div class="glass-card text-center" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div class="stat-icon cyan mx-auto mb-4" style="margin: 0 auto;"><i class="fas fa-cloud"></i></div>
+                            <h3 class="mb-2">اشتراك سحابي (AWS/Azure)</h3>
+                            <p class="text-dim mb-4" style="font-size: 0.9rem;">رصيد مجاني لتجربة خدمات الحوسبة السحابية وبناء مشاريعك الخاصة.</p>
+                        </div>
+                        <div>
+                            <div class="text-gold mb-4" style="font-weight: bold; font-size: 1.2rem;"><i class="fas fa-coins"></i> 15,000 كوين</div>
+                            <button class="btn btn-gold w-100" onclick="buyItem(15000, 'رصيد سحابي')">استبدال الآن</button>
+                        </div>
+                    </div>
+
+                    <!-- Lab Access -->
+                    <div class="glass-card text-center" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div class="stat-icon purple mx-auto mb-4" style="margin: 0 auto;"><i class="fas fa-network-wired"></i></div>
+                            <h3 class="mb-2">مختبر شبكات Cisco</h3>
+                            <h4 class="text-cyan mb-2" style="font-size: 0.9rem;">(Sandbox Access)</h4>
+                            <p class="text-dim mb-4" style="font-size: 0.9rem;">وصول حصري لمختبرات سيسكو لتطبيق مفاهيم الشبكات عملياً.</p>
+                        </div>
+                        <div>
+                            <div class="text-gold mb-4" style="font-weight: bold; font-size: 1.2rem;"><i class="fas fa-coins"></i> 8,000 كوين</div>
+                            <button class="btn btn-gold w-100" onclick="buyItem(8000, 'مختبر الشبكات')">استبدال الآن</button>
+                        </div>
+                    </div>
+
+                    <!-- Github Copilot -->
+                    <div class="glass-card text-center" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div class="stat-icon mx-auto mb-4" style="margin: 0 auto; background: rgba(255,255,255,0.1); color: #fff;"><i class="fab fa-github"></i></div>
+                            <h3 class="mb-2">Github Copilot</h3>
+                            <h4 class="text-dim mb-2" style="font-size: 0.9rem;">(اشتراك لمدة شهر)</h4>
+                            <p class="text-dim mb-4" style="font-size: 0.9rem;">احصل على مساعد الذكاء الاصطناعي الأفضل في العالم لكتابة الكود.</p>
+                        </div>
+                        <div>
+                            <div class="text-gold mb-4" style="font-weight: bold; font-size: 1.2rem;"><i class="fas fa-coins"></i> 20,000 كوين</div>
+                            <button class="btn btn-gold w-100" onclick="buyItem(20000, 'Github Copilot')">استبدال الآن</button>
+                        </div>
+                    </div>
+
+                    <!-- Security Pack -->
+                    <div class="glass-card text-center" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div class="stat-icon mx-auto mb-4" style="margin: 0 auto; background: rgba(239, 68, 68, 0.2); color: #ef4444;"><i class="fas fa-shield-alt"></i></div>
+                            <h3 class="mb-2">باقة الأمن السيبراني</h3>
+                            <p class="text-dim mb-4" style="font-size: 0.9rem;">اشتراك VPN متميز + أدوات فحص ثغرات مرخصة لمدة محدودة.</p>
+                        </div>
+                        <div>
+                            <div class="text-gold mb-4" style="font-weight: bold; font-size: 1.2rem;"><i class="fas fa-coins"></i> 12,000 كوين</div>
+                            <button class="btn btn-gold w-100" onclick="buyItem(12000, 'باقة الأمان')">استبدال الآن</button>
+                        </div>
+                    </div>
+
+                    <!-- Expert Review -->
+                    <div class="glass-card text-center" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div class="stat-icon mx-auto mb-4" style="margin: 0 auto; background: rgba(16, 185, 129, 0.2); color: #10b981;"><i class="fas fa-user-check"></i></div>
+                            <h3 class="mb-2">مراجعة مشروعك</h3>
+                            <p class="text-dim mb-4" style="font-size: 0.9rem;">جلسة خاصة مع خبير تقني لمراجعة كود مشروعك وتقديم نصائح لتحسينه.</p>
+                        </div>
+                        <div>
+                            <div class="text-gold mb-4" style="font-weight: bold; font-size: 1.2rem;"><i class="fas fa-coins"></i> 25,000 كوين</div>
+                            <button class="btn btn-gold w-100" onclick="buyItem(25000, 'مراجعة خبير')">استبدال الآن</button>
+                        </div>
+                    </div>
+
+                    <!-- IT Badge -->
+                    <div class="glass-card text-center" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div class="stat-icon mx-auto mb-4" style="margin: 0 auto; background: rgba(59, 130, 246, 0.2); color: #3b82f6;"><i class="fas fa-award"></i></div>
+                            <h3 class="mb-2">شارة "IT Guru"</h3>
+                            <p class="text-dim mb-4" style="font-size: 0.9rem;">شارة ذهبية وإطار أسطوري لملفك الشخصي يظهر للجميع تميزك.</p>
+                        </div>
+                        <div>
+                            <div class="text-gold mb-4" style="font-weight: bold; font-size: 1.2rem;"><i class="fas fa-coins"></i> 5,000 كوين</div>
+                            <button class="btn btn-gold w-100" onclick="buyItem(5000, 'شارة Guru')">استبدال الآن</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAT VIEW -->
+            <section id="view-chat" class="view-section">
+                <div class="glass-card" style="padding: 0; display: flex; flex-direction: column; height: calc(100vh - 150px);">
+                    <div style="padding: 1.5rem; border-bottom: 1px solid var(--border-glass); background: rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center;">
+                        <h3 id="chat-header-title"><i class="fas fa-robot text-cyan"></i> المساعد الذكي ShineBot</h3>
+                        <button id="chat-back-btn" class="btn btn-outline" style="padding: 0.4rem 1rem; font-size: 0.8rem; display: none;" onclick="go('matching', document.querySelectorAll('.nav-item')[8])">
+                            <i class="fas fa-arrow-right"></i> رجوع للمطابقة
+                        </button>
+                    </div>
+                    <div style="flex: 1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;" id="chat-box">
+                        <!-- Messages injected by JS -->
+                    </div>
+                    <div style="padding: 1.5rem; border-top: 1px solid var(--border-glass); display: flex; gap: 1rem;">
+                        <input type="text" id="chat-input" class="form-control" placeholder="اكتب رسالتك..." onkeypress="if(event.key==='Enter') sendChat()">
+                        <button class="btn btn-primary" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI SETTINGS OVERLAY -->
+            <!-- PROFILE VIEW -->
+            <section id="view-profile" class="view-section">
+                <div class="grid-dashboard">
+                    <div class="glass-card">
+                        <h2 class="mb-4">معلومات الحساب</h2>
+                        <div class="form-group">
+                            <label class="form-label">الاسم</label>
+                            <input type="text" id="prof-name" class="form-control" placeholder="اسمك الكامل">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">البريد الإلكتروني</label>
+                            <input type="email" id="prof-email" class="form-control" placeholder="example@email.com" dir="ltr" style="text-align: left;">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">اللقب</label>
+                            <input type="text" id="prof-title" class="form-control" placeholder="مطور ويب، مهندس بيانات...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">نبذة عني</label>
+                            <textarea id="prof-bio" class="form-control" placeholder="تحدث عن نفسك..."></textarea>
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <button class="btn btn-primary" onclick="saveProfile()" style="flex: 1;">حفظ التعديلات</button>
+                            <button class="btn btn-outline" onclick="logout()" style="flex: 1; border-color: var(--danger); color: var(--danger);"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</button>
+                        </div>
+                    </div>
+                    <div class="glass-card" style="text-align: center; height: fit-content; overflow: visible;">
+                        <div style="position: relative; display: inline-block; margin-bottom: 1.5rem;">
+                            <div class="user-avatar" id="prof-avatar-display" style="width: 150px; height: 150px; font-size: 5rem; overflow: hidden; background-size: cover; background-position: center;">
+                                <i class="fas fa-user-astronaut"></i>
+                            </div>
+                            <button class="btn btn-icon" onclick="toggleAvatarMenu(event)" style="position: absolute; bottom: 5px; right: 5px; width: 45px; height: 45px; border-radius: 50%; background: var(--cyan); color: #000; border: 3px solid var(--bg-panel); z-index: 10;" title="تغيير الصورة">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                            <div id="avatar-menu" class="avatar-menu" style="display: none;">
+                                <button onclick="document.getElementById('avatar-input').click(); toggleAvatarMenu();">
+                                    <i class="fas fa-upload"></i> رفع صورة
+                                </button>
+                                <button onclick="capturePhoto(); toggleAvatarMenu();">
+                                    <i class="fas fa-camera-retro"></i> التقط صورة
+                                </button>
+                                <button onclick="deleteAvatar(); toggleAvatarMenu();" style="color: #ef4444;">
+                                    <i class="fas fa-trash-alt"></i> حذف الصورة الشخصية
+                                </button>
+                            </div>
+                            <input type="file" id="avatar-input" accept="image/*" style="display: none;" onchange="handleAvatarChange(event)">
+                        </div>
+                        <h2 id="prof-display-name" class="mb-2">طالب متميز</h2>
+                        <p class="text-dim mb-4" id="prof-display-title">طالب التقنية</p>
+                        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 16px; border: 1px solid var(--border-glass);">
+                            <div class="text-gold" style="font-size: 1.5rem; font-weight: 900;"><i class="fas fa-coins"></i> <span id="prof-display-coins">7800</span></div>
+                            <p class="text-dim">إجمالي الرصيد</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 CALCULATOR VIEW - حاسبة المعدل النهائي BTEC
+                 ========================================== -->
+            <section id="view-calculator" class="view-section">
+                <div class="calc-container">
+                    <!-- Header -->
+                    <div class="calc-header">
+                        <div class="calc-badge">
+                            <i class="fas fa-calculator" style="color: var(--cyan);"></i>
+                            <span>حاسبة المعدل النهائي</span>
+                        </div>
+                        <h1 class="title-gradient calc-title">احسب معدلك في نظام BTEC</h1>
+                        <p class="text-dim calc-subtitle">أضف موادك، اختر التقديرات، وشاهد النتيجة النهائية فوراً</p>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="calc-tabs">
+                        <button class="calc-tab active" data-tab="grade11" onclick="switchCalcTab('grade11')">
+                            <i class="fas fa-book"></i> الأول ثانوي (35%)
+                        </button>
+                        <button class="calc-tab" data-tab="grade12" onclick="switchCalcTab('grade12')">
+                            <i class="fas fa-graduation-cap"></i> التوجيهي (35%)
+                        </button>
+                        <button class="calc-tab" data-tab="shared" onclick="switchCalcTab('shared')">
+                            <i class="fas fa-layer-group"></i> المواد المشتركة (30%)
+                        </button>
+                    </div>
+
+                    <div class="calc-grid">
+                        <!-- Main Content -->
+                        <div class="calc-main">
+                            <!-- Grade 11 Panel -->
+                            <div class="calc-panel active" data-panel="grade11">
+                                <div class="panel-header">
+                                    <div>
+                                        <span class="panel-label">مواد الأول ثانوي (التخصص)</span>
+                                        <h3>أدخل ساعات وتقدير كل مادة</h3>
+                                    </div>
+                                    <span class="panel-weight">35%</span>
+                                </div>
+                                <div class="calc-subjects" id="g11-subjects">
+                                    <!-- Dynamic subjects injected by JS -->
+                                </div>
+                                <button class="btn btn-outline add-subject-btn" onclick="addCalcSubject('g11')">
+                                    <i class="fas fa-plus"></i> إضافة مادة
+                                </button>
+                                <div class="calc-track-result" id="g11-result"></div>
+                            </div>
+
+                            <!-- Grade 12 Panel -->
+                            <div class="calc-panel" data-panel="grade12">
+                                <div class="panel-header">
+                                    <div>
+                                        <span class="panel-label">مواد التوجيهي (التخصص)</span>
+                                        <h3>نفس الساعات ونفس السلم للمرحلة الثانية</h3>
+                                    </div>
+                                    <span class="panel-weight">35%</span>
+                                </div>
+                                <div class="calc-subjects" id="g12-subjects">
+                                    <!-- Dynamic subjects injected by JS -->
+                                </div>
+                                <button class="btn btn-outline add-subject-btn" onclick="addCalcSubject('g12')">
+                                    <i class="fas fa-plus"></i> إضافة مادة
+                                </button>
+                                <div class="calc-track-result" id="g12-result"></div>
+                            </div>
+
+                            <!-- Shared Subjects Panel -->
+                            <div class="calc-panel" data-panel="shared">
+                                <div class="panel-header">
+                                    <div>
+                                        <span class="panel-label">المواد المشتركة</span>
+                                        <h3>أدخل علامة كل مادة من 100</h3>
+                                    </div>
+                                    <span class="panel-weight">30%</span>
+                                </div>
+                                <div class="shared-grid" id="shared-subjects">
+                                    <!-- Fixed shared subjects injected by JS -->
+                                </div>
+                                <div class="calc-track-result" id="shared-result"></div>
+                            </div>
+
+                            <!-- Calculate Button -->
+                            <button class="btn btn-primary calc-btn-main" onclick="calculateFinalGPA()">
+                                <i class="fas fa-calculator"></i> احسب المعدل النهائي
+                            </button>
+                        </div>
+
+                        <!-- Sidebar Results -->
+                        <div class="calc-sidebar">
+                            <!-- Result Card -->
+                            <div class="glass-card calc-result-card" id="calc-result-card" style="display: none;">
+                                <div class="result-header">
+                                    <i class="fas fa-star" style="color: var(--gold);"></i>
+                                    <span>النتيجة النهائية</span>
+                                </div>
+                                <div class="result-value" id="calc-final-value">0.00%</div>
+                                <div class="result-breakdown" id="calc-breakdown"></div>
+                            </div>
+
+                            <!-- Grading Scale -->
+                            <div class="glass-card">
+                                <div class="sidebar-title">
+                                    <i class="fas fa-list" style="color: var(--cyan);"></i>
+                                    <span>سلم تقديرات BTEC</span>
+                                </div>
+                                <div class="grade-scale">
+                                    <div class="grade-item">
+                                        <span class="grade-dot" style="background: #10b981;"></span>
+                                        <span>D - Distinction</span>
+                                        <span class="grade-points">100</span>
+                                    </div>
+                                    <div class="grade-item">
+                                        <span class="grade-dot" style="background: #3b82f6;"></span>
+                                        <span>M - Merit</span>
+                                        <span class="grade-points">80</span>
+                                    </div>
+                                    <div class="grade-item">
+                                        <span class="grade-dot" style="background: #f59e0b;"></span>
+                                        <span>P - Pass</span>
+                                        <span class="grade-points">60</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Method -->
+                            <div class="glass-card">
+                                <div class="sidebar-title">
+                                    <i class="fas fa-info-circle" style="color: var(--purple);"></i>
+                                    <span>طريقة الحساب</span>
+                                </div>
+                                <div class="method-list">
+                                    <div class="method-item">
+                                        <span>الأول ثانوي</span>
+                                        <span class="method-weight" style="color: var(--cyan);">35%</span>
+                                    </div>
+                                    <div class="method-item">
+                                        <span>التوجيهي</span>
+                                        <span class="method-weight" style="color: var(--cyan);">35%</span>
+                                    </div>
+                                    <div class="method-item">
+                                        <span>المواد المشتركة</span>
+                                        <span class="method-weight" style="color: var(--gold);">30%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>
